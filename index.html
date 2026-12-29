@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistemas Informáticos · Guía Interactiva y Quiz (Semestre 1)</title>
+  <style>
+    :root {
+      --primary: #007782;
+      --primary-hover: #005c65;
+      --primary-light: #e6f2f3;
+      --text-main: #2c3e50;
+      --text-muted: #7f8c8d;
+      --bg-body: #f4f6f8;
+      --card-bg: #ffffff;
+      --border-color: #e0e6ed;
+      --success: #27ae60;
+      --success-bg: #eafaf1;
+      --danger: #e74c3c;
+      --danger-bg: #fceceb;
+      --warning: #f39c12;
+      --warning-bg: #fef9e7;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --radius-card: 12px;
+      --radius-btn: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ================= HEADER STICKY ================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mode-switcher {
+      display: flex;
+      background: var(--bg-body);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: var(--radius-btn);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      background: rgba(0, 119, 130, 0.08);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .global-progress-box {
+      min-width: 190px;
+    }
+
+    .global-progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: #f5c6cb;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #c0392b;
+      border-color: #c0392b;
+      color: #fff;
+    }
+
+    /* ================= LAYOUT PRINCIPAL ================= */
+    .app-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .app-layout.quiz-full-mode {
+      grid-template-columns: 1fr;
+    }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      padding: 14px;
+    }
+
+    .sidebar-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 0 6px;
+    }
+
+    .topic-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topic-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-btn);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      color: var(--text-main);
+    }
+
+    .topic-btn:hover {
+      background: var(--bg-body);
+      border-color: var(--border-color);
+    }
+
+    .topic-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .topic-btn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .topic-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(0, 119, 130, 0.12);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .topic-count {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .topic-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .mini-track {
+      height: 5px;
+      background: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* ================= CONTENIDO MODO GUIADO ================= */
+    .main-content {
+      min-width: 0;
+    }
+
+    .topic-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #005c65 100%);
+      color: #fff;
+      border-radius: var(--radius-card);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .topic-banner-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .topic-banner h2 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .topic-banner p {
+      font-size: 0.96rem;
+      opacity: 0.94;
+      max-width: 780px;
+    }
+
+    .lesson-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lesson-card h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .lesson-card p {
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .lesson-card ul {
+      margin: 0 0 16px 22px;
+    }
+
+    .lesson-card li {
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .lesson-card code {
+      background: #eef3f7;
+      color: #0b535c;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    .analogy-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+
+    .analogy-title {
+      font-weight: 700;
+      color: var(--primary-hover);
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    .analogy-box p {
+      margin-bottom: 0;
+      font-size: 0.94rem;
+    }
+
+    .diagram-box {
+      background: #fafcfd;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* ================= MINI-QUIZ EN MODO GUIADO ================= */
+    .mini-quiz-section {
+      background: #f8fbfb;
+      border: 1px solid #cce3e6;
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      margin-top: 22px;
+    }
+
+    .mini-quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mini-quiz-header h4 {
+      font-size: 1.02rem;
+      color: var(--primary-hover);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .mq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .mq-question {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge-source {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-body);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #1b5e38;
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #8c2318;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-btn);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-bg);
+      border: 1px solid #b7e6ca;
+      color: #1b5e38;
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-bg);
+      border: 1px solid #f5c6cb;
+      color: #8c2318;
+    }
+
+    .topic-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    /* ================= MODO QUIZ (CENTRADO Y ESTABLE) ================= */
+    .quiz-workspace {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .quiz-controls-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-select-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .quiz-select {
+      padding: 8px 12px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      max-width: 100%;
+      cursor: pointer;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Tarjeta fija y centrada para evitar saltos */
+    .quiz-stage-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-md);
+      padding: 24px 28px;
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-counter {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .quiz-badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .quiz-topic-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--primary-hover);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .quiz-question-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 14px 0 16px;
+      line-height: 1.45;
+    }
+
+    .quiz-inline-svg {
+      margin: 0 auto 14px;
+      max-width: 440px;
+      background: #fafcfd;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .quiz-inline-svg svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Espacio reservado para feedback: evita saltos de botones */
+    .quiz-feedback-slot {
+      min-height: 76px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .quiz-feedback-slot .feedback-box {
+      margin-top: 0;
+      width: 100%;
+    }
+
+    .quiz-feedback-placeholder {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .quiz-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border-color);
+      gap: 10px;
+    }
+
+    .kbd-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Cuadrícula de salto rápido */
+    .quiz-jump-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      margin-top: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-jump-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+    }
+
+    .jump-btn {
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .jump-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .jump-btn.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .jump-btn.answered-correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .jump-btn.answered-wrong {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .empty-quiz-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    /* ================= MODAL DE CONFIRMACIÓN ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 62, 80, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .modal-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ================= RESPONSIVE MÓVIL ================= */
+    @media (max-width: 920px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+        padding: 14px 12px 50px;
+      }
+
+      .sidebar {
+        position: static;
+        padding: 10px;
+      }
+
+      .topic-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        gap: 8px;
+      }
+
+      .topic-btn {
+        min-width: 210px;
+        flex-shrink: 0;
+        border: 1px solid var(--border-color);
+      }
+
+      .header-inner {
+        padding: 10px 14px;
+      }
+
+      .lesson-card {
+        padding: 18px 16px;
+      }
+
+      .quiz-stage-card {
+        padding: 18px 16px;
+        min-height: 460px;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA FIJA -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">SI</div>
+        <div class="brand-text">
+          <h1>Sistemas Informáticos · Semestre 1</h1>
+          <p>Guía paso a paso desde cero + Banco interactivo (Temas 0 a 8)</p>
+        </div>
+      </div>
+
+      <div class="mode-switcher" role="tablist" aria-label="Selector de modo">
+        <button id="btnModeGuided" class="mode-btn active" onclick="setMode('guided')">📖 Modo Guiado</button>
+        <button id="btnModeQuiz" class="mode-btn" onclick="setMode('quiz')">🎯 Modo Quiz</button>
+      </div>
+
+      <div class="header-stats">
+        <div class="global-progress-box">
+          <div class="global-progress-labels">
+            <span id="globalAnsweredText">0 / 0 respondidas</span>
+            <span id="globalAccuracyText">0% aciertos</span>
+          </div>
+          <div class="progress-track">
+            <div id="globalProgressFill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn" onclick="openResetModal('topic')" title="Reiniciar respuestas de este tema">↺ Reiniciar tema</button>
+          <button class="btn btn-danger-outline" onclick="openResetModal('all')" title="Borrar todo el progreso">🗑 Reiniciar todo</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div id="appLayout" class="app-layout">
+    <!-- BARRA LATERAL DE TEMAS (visible en Modo Guiado) -->
+    <aside id="sidebarEl" class="sidebar">
+      <div class="sidebar-title">Temario Oficial (8 Bloques)</div>
+      <nav id="topicNav" class="topic-nav" aria-label="Navegación de temas"></nav>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main id="mainContent" class="main-content"></main>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN (SIN ALERT/CONFIRM NATIVO) -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">Confirmar reinicio</h3>
+      <p id="modalDesc">¿Seguro que deseas reiniciar el progreso?</p>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeResetModal()">Cancelar</button>
+        <button id="modalConfirmBtn" class="btn btn-danger">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DIAGRAMAS SVG INLINE (VECTORIALES, NÍTIDOS Y 100% OFFLINE)
+       ========================================================================= */
+    const SVGS = {
+      vonNeumann: `
+        <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="660" height="230" rx="12" fill="#f8fbfb" stroke="#cce3e6" stroke-width="2"/>
+          <!-- Entrada -->
+          <rect x="28" y="88" width="110" height="72" rx="8" fill="#e6f2f3" stroke="#007782" stroke-width="2"/>
+          <text x="83" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#005c65">ENTRADA</text>
+          <text x="83" y="138" text-anchor="middle" font-size="11" fill="#2c3e50">Teclado, Ratón</text>
+          <!-- CPU -->
+          <rect x="180" y="26" width="210" height="122" rx="10" fill="#007782" fill-opacity="0.1" stroke="#007782" stroke-width="2.5"/>
+          <text x="285" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#005c65">CPU (Procesador)</text>
+          <rect x="195" y="58" width="180" height="36" rx="6" fill="#007782"/>
+          <text x="285" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Unidad de Control (UC)</text>
+          <rect x="195" y="102" width="180" height="36" rx="6" fill="#2c3e50"/>
+          <text x="285" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ALU (Cálculos y Lógica)</text>
+          <!-- Bus único (cuello de botella) -->
+          <rect x="180" y="162" width="210" height="22" rx="5" fill="#fceceb" stroke="#e74c3c" stroke-width="1.5"/>
+          <text x="285" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#c0392b">⚠ BUS ÚNICO (Cuello de botella)</text>
+          <!-- Memoria -->
+          <rect x="180" y="194" width="210" height="36" rx="8" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+          <text x="285" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e38">Memoria (Datos + Instrucciones)</text>
+          <!-- Salida -->
+          <rect x="435" y="88" width="115" height="72" rx="8" fill="#e6f2f3" stroke="#007782" stroke-width="2"/>
+          <text x="492" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#005c65">SALIDA</text>
+          <text x="492" y="138" text-anchor="middle" font-size="11" fill="#2c3e50">Monitor, Impresora</text>
+          <!-- Flechas -->
+          <line x1="138" y1="124" x2="176" y2="124" stroke="#007782" stroke-width="2.5"/>
+          <polygon points="178,124 170,119 170,129" fill="#007782"/>
+          <line x1="390" y1="124" x2="430" y2="124" stroke="#007782" stroke-width="2.5"/>
+          <polygon points="433,124 425,119 425,129" fill="#007782"/>
+          <line x1="285" y1="148" x2="285" y2="161" stroke="#e74c3c" stroke-width="2.5"/>
+          <line x1="285" y1="184" x2="285" y2="194" stroke="#e74c3c" stroke-width="2.5"/>
+          <!-- Ciclo -->
+          <rect x="565" y="42" width="94" height="166" rx="8" fill="#fff" stroke="#e0e6ed" stroke-width="1.5"/>
+          <text x="612" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#007782">CICLO</text>
+          <text x="612" y="88" text-anchor="middle" font-size="11" fill="#2c3e50">1. Buscar</text>
+          <text x="612" y="116" text-anchor="middle" font-size="11" fill="#2c3e50">2. Decodificar</text>
+          <text x="612" y="144" text-anchor="middle" font-size="11" fill="#2c3e50">3. Ejecutar</text>
+          <text x="612" y="172" text-anchor="middle" font-size="11" fill="#2c3e50">4. Almacenar</text>
+        </svg>
+      `,
+      hddVsSsd: `
+        <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg">
+          <!-- HDD -->
+          <rect x="15" y="15" width="290" height="160" rx="10" fill="#fff" stroke="#e0e6ed" stroke-width="2"/>
+          <text x="160" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#2c3e50">HDD (Disco Duro Mecánico)</text>
+          <circle cx="90" cy="105" r="42" fill="#e0e6ed" stroke="#7f8c8d" stroke-width="2"/>
+          <circle cx="90" cy="105" r="12" fill="#fff" stroke="#7f8c8d" stroke-width="2"/>
+          <line x1="138" y1="142" x2="105" y2="108" stroke="#e74c3c" stroke-width="4" stroke-linecap="round"/>
+          <text x="152" y="82" font-size="11.5" fill="#2c3e50">• Platos magnéticos giratorios</text>
+          <text x="152" y="102" font-size="11.5" fill="#2c3e50">• Partes móviles (más frágil)</text>
+          <text x="152" y="122" font-size="11.5" fill="#2c3e50">• Más lento al leer/escribir</text>
+          <text x="152" y="142" font-size="11.5" fill="#27ae60" font-weight="600">• Más barato por Gigabyte</text>
+          <!-- SSD -->
+          <rect x="335" y="15" width="290" height="160" rx="10" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+          <text x="480" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#1b5e38">SSD (Estado Sólido / NVMe)</text>
+          <rect x="358" y="68" width="90" height="72" rx="6" fill="#2c3e50"/>
+          <rect x="368" y="78" width="28" height="22" rx="2" fill="#007782"/>
+          <rect x="406" y="78" width="28" height="22" rx="2" fill="#007782"/>
+          <rect x="368" y="108" width="66" height="20" rx="2" fill="#27ae60"/>
+          <text x="462" y="82" font-size="11.5" fill="#1b5e38">• Chips de memoria Flash</text>
+          <text x="462" y="102" font-size="11.5" fill="#1b5e38">• SIN partes móviles</text>
+          <text x="462" y="122" font-size="11.5" fill="#1b5e38" font-weight="700">• Mucho más rápido</text>
+          <text x="462" y="142" font-size="11.5" fill="#1b5e38">• Silencioso y resistente</text>
+        </svg>
+      `,
+      topologies: `
+        <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg">
+          <!-- BUS -->
+          <rect x="8" y="10" width="124" height="165" rx="8" fill="#fff" stroke="#e0e6ed"/>
+          <text x="70" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#007782">BUS</text>
+          <line x1="22" y1="95" x2="118" y2="95" stroke="#2c3e50" stroke-width="3"/>
+          <line x1="40" y1="95" x2="40" y2="62" stroke="#7f8c8d" stroke-width="2"/><circle cx="40" cy="58" r="8" fill="#007782"/>
+          <line x1="70" y1="95" x2="70" y2="128" stroke="#7f8c8d" stroke-width="2"/><circle cx="70" cy="132" r="8" fill="#007782"/>
+          <line x1="100" y1="95" x2="100" y2="62" stroke="#7f8c8d" stroke-width="2"/><circle cx="100" cy="58" r="8" fill="#007782"/>
+          <text x="70" y="162" text-anchor="middle" font-size="10" fill="#7f8c8d">1 cable central</text>
+          <!-- ESTRELLA -->
+          <rect x="142" y="10" width="124" height="165" rx="8" fill="#e6f2f3" stroke="#007782" stroke-width="1.5"/>
+          <text x="204" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#007782">ESTRELLA</text>
+          <line x1="204" y1="95" x2="170" y2="60" stroke="#007782" stroke-width="2"/>
+          <line x1="204" y1="95" x2="238" y2="60" stroke="#007782" stroke-width="2"/>
+          <line x1="204" y1="95" x2="170" y2="130" stroke="#007782" stroke-width="2"/>
+          <line x1="204" y1="95" x2="238" y2="130" stroke="#007782" stroke-width="2"/>
+          <circle cx="204" cy="95" r="12" fill="#2c3e50"/>
+          <circle cx="170" cy="60" r="8" fill="#007782"/><circle cx="238" cy="60" r="8" fill="#007782"/>
+          <circle cx="170" cy="130" r="8" fill="#007782"/><circle cx="238" cy="130" r="8" fill="#007782"/>
+          <text x="204" y="162" text-anchor="middle" font-size="10" fill="#005c65">Switch central</text>
+          <!-- ANILLO -->
+          <rect x="276" y="10" width="124" height="165" rx="8" fill="#fff" stroke="#e0e6ed"/>
+          <text x="338" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#007782">ANILLO</text>
+          <circle cx="338" cy="95" r="34" fill="none" stroke="#2c3e50" stroke-width="2"/>
+          <circle cx="338" cy="61" r="8" fill="#007782"/><circle cx="372" cy="95" r="8" fill="#007782"/>
+          <circle cx="338" cy="129" r="8" fill="#007782"/><circle cx="304" cy="95" r="8" fill="#007782"/>
+          <text x="338" y="162" text-anchor="middle" font-size="10" fill="#7f8c8d">Bucle cerrado</text>
+          <!-- MALLA -->
+          <rect x="410" y="10" width="124" height="165" rx="8" fill="#fff" stroke="#e0e6ed"/>
+          <text x="472" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#007782">MALLA</text>
+          <line x1="440" y1="65" x2="504" y2="65" stroke="#7f8c8d" stroke-width="1.8"/>
+          <line x1="440" y1="125" x2="504" y2="125" stroke="#7f8c8d" stroke-width="1.8"/>
+          <line x1="440" y1="65" x2="440" y2="125" stroke="#7f8c8d" stroke-width="1.8"/>
+          <line x1="504" y1="65" x2="504" y2="125" stroke="#7f8c8d" stroke-width="1.8"/>
+          <line x1="440" y1="65" x2="504" y2="125" stroke="#7f8c8d" stroke-width="1.8"/>
+          <line x1="504" y1="65" x2="440" y2="125" stroke="#7f8c8d" stroke-width="1.8"/>
+          <circle cx="440" cy="65" r="8" fill="#007782"/><circle cx="504" cy="65" r="8" fill="#007782"/>
+          <circle cx="440" cy="125" r="8" fill="#007782"/><circle cx="504" cy="125" r="8" fill="#007782"/>
+          <text x="472" y="162" text-anchor="middle" font-size="10" fill="#7f8c8d">Alta redundancia</text>
+          <!-- ÁRBOL -->
+          <rect x="544" y="10" width="128" height="165" rx="8" fill="#fff" stroke="#e0e6ed"/>
+          <text x="608" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#007782">ÁRBOL</text>
+          <line x1="608" y1="54" x2="578" y2="90" stroke="#2c3e50" stroke-width="2"/>
+          <line x1="608" y1="54" x2="638" y2="90" stroke="#2c3e50" stroke-width="2"/>
+          <line x1="578" y1="90" x2="562" y2="128" stroke="#7f8c8d" stroke-width="1.8"/>
+          <line x1="578" y1="90" x2="594" y2="128" stroke="#7f8c8d" stroke-width="1.8"/>
+          <line x1="638" y1="90" x2="622" y2="128" stroke="#7f8c8d" stroke-width="1.8"/>
+          <line x1="638" y1="90" x2="654" y2="128" stroke="#7f8c8d" stroke-width="1.8"/>
+          <circle cx="608" cy="54" r="9" fill="#2c3e50"/>
+          <circle cx="578" cy="90" r="8" fill="#007782"/><circle cx="638" cy="90" r="8" fill="#007782"/>
+          <circle cx="562" cy="128" r="6" fill="#27ae60"/><circle cx="594" cy="128" r="6" fill="#27ae60"/>
+          <circle cx="622" cy="128" r="6" fill="#27ae60"/><circle cx="654" cy="128" r="6" fill="#27ae60"/>
+          <text x="608" y="162" text-anchor="middle" font-size="10" fill="#7f8c8d">Jerárquica</text>
+        </svg>
+      `,
+      meshQuiz: `
+        <svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg">
+          <line x1="60" y1="30" x2="200" y2="30" stroke="#007782" stroke-width="2"/>
+          <line x1="60" y1="110" x2="200" y2="110" stroke="#007782" stroke-width="2"/>
+          <line x1="60" y1="30" x2="60" y2="110" stroke="#007782" stroke-width="2"/>
+          <line x1="200" y1="30" x2="200" y2="110" stroke="#007782" stroke-width="2"/>
+          <line x1="60" y1="30" x2="200" y2="110" stroke="#007782" stroke-width="2"/>
+          <line x1="200" y1="30" x2="60" y2="110" stroke="#007782" stroke-width="2"/>
+          <circle cx="60" cy="30" r="12" fill="#2c3e50"/><circle cx="200" cy="30" r="12" fill="#2c3e50"/>
+          <circle cx="60" cy="110" r="12" fill="#2c3e50"/><circle cx="200" cy="110" r="12" fill="#2c3e50"/>
+        </svg>
+      `,
+      connectors: `
+        <svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg">
+          <!-- RJ45 -->
+          <rect x="12" y="12" width="195" height="140" rx="8" fill="#e6f2f3" stroke="#007782" stroke-width="2"/>
+          <text x="110" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#005c65">RJ45 (Ethernet UTP/STP)</text>
+          <rect x="65" y="48" width="90" height="52" rx="4" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+          <g fill="#f39c12">
+            <rect x="74" y="48" width="5" height="18"/><rect x="83" y="48" width="5" height="18"/>
+            <rect x="92" y="48" width="5" height="18"/><rect x="101" y="48" width="5" height="18"/>
+            <rect x="110" y="48" width="5" height="18"/><rect x="119" y="48" width="5" height="18"/>
+            <rect x="128" y="48" width="5" height="18"/><rect x="137" y="48" width="5" height="18"/>
+          </g>
+          <rect x="95" y="100" width="30" height="20" fill="#007782"/>
+          <text x="110" y="138" text-anchor="middle" font-size="11" fill="#2c3e50">8 pines · Red LAN</text>
+          <!-- BNC -->
+          <rect x="222" y="12" width="195" height="140" rx="8" fill="#fff" stroke="#e0e6ed" stroke-width="2"/>
+          <text x="320" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2c3e50">BNC (Cable Coaxial)</text>
+          <rect x="260" y="64" width="60" height="30" rx="4" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/>
+          <rect x="320" y="70" width="45" height="18" fill="#bdc3c7" stroke="#2c3e50" stroke-width="2"/>
+          <circle cx="372" cy="79" r="4" fill="#f39c12"/>
+          <text x="320" y="138" text-anchor="middle" font-size="11" fill="#7f8c8d">Metálico cilíndrico · Redes antiguas</text>
+          <!-- SC/LC Fibra -->
+          <rect x="432" y="12" width="195" height="140" rx="8" fill="#fff" stroke="#e0e6ed" stroke-width="2"/>
+          <text x="530" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2c3e50">SC / LC / ST (Fibra Óptica)</text>
+          <rect x="470" y="64" width="65" height="28" rx="4" fill="#2980b9"/>
+          <rect x="535" y="72" width="22" height="12" fill="#ecf0f1" stroke="#2c3e50"/>
+          <line x1="445" y1="78" x2="470" y2="78" stroke="#f1c40f" stroke-width="6"/>
+          <text x="530" y="138" text-anchor="middle" font-size="11" fill="#7f8c8d">Transmite luz · Larga distancia</text>
+        </svg>
+      `,
+      rj45Quiz: `
+        <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="65" y="18" width="110" height="58" rx="6" fill="#e6f2f3" stroke="#007782" stroke-width="2.5"/>
+          <g fill="#f39c12">
+            <rect x="76" y="18" width="6" height="22"/><rect x="87" y="18" width="6" height="22"/>
+            <rect x="98" y="18" width="6" height="22"/><rect x="109" y="18" width="6" height="22"/>
+            <rect x="120" y="18" width="6" height="22"/><rect x="131" y="18" width="6" height="22"/>
+            <rect x="142" y="18" width="6" height="22"/><rect x="153" y="18" width="6" height="22"/>
+          </g>
+          <rect x="102" y="76" width="36" height="28" fill="#007782"/>
+          <text x="120" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#2c3e50">8 pines dorados</text>
+        </svg>
+      `,
+      mapsPhysicalLogical: `
+        <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg">
+          <!-- Físico -->
+          <rect x="12" y="12" width="300" height="166" rx="10" fill="#fff" stroke="#e0e6ed" stroke-width="2"/>
+          <text x="162" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2c3e50">MAPA FÍSICO (Hardware y cables)</text>
+          <rect x="35" y="52" width="90" height="44" rx="6" fill="#f4f6f8" stroke="#7f8c8d"/>
+          <text x="80" y="78" text-anchor="middle" font-size="11" fill="#2c3e50">Rack / Switch</text>
+          <rect x="195" y="52" width="90" height="44" rx="6" fill="#f4f6f8" stroke="#7f8c8d"/>
+          <text x="240" y="78" text-anchor="middle" font-size="11" fill="#2c3e50">PC Oficina 1</text>
+          <line x1="125" y1="74" x2="195" y2="74" stroke="#2c3e50" stroke-width="2.5"/>
+          <text x="160" y="66" text-anchor="middle" font-size="10" fill="#7f8c8d">Cat6 15m</text>
+          <text x="162" y="132" text-anchor="middle" font-size="11" fill="#7f8c8d">Muestra salas, racks, puertos y cables.</text>
+          <text x="162" y="152" text-anchor="middle" font-size="10.5" fill="#007782" font-weight="600">Herramientas: Draw.io, Visio, Lucidchart</text>
+          <!-- Lógico -->
+          <rect x="328" y="12" width="300" height="166" rx="10" fill="#e6f2f3" stroke="#007782" stroke-width="2"/>
+          <text x="478" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#005c65">MAPA LÓGICO (IPs, Subredes y Rutas)</text>
+          <rect x="350" y="52" width="105" height="44" rx="6" fill="#fff" stroke="#007782"/>
+          <text x="402" y="71" text-anchor="middle" font-size="10.5" font-weight="700" fill="#007782">Router GW</text>
+          <text x="402" y="86" text-anchor="middle" font-size="10" fill="#2c3e50">192.168.1.1/24</text>
+          <rect x="505" y="52" width="105" height="44" rx="6" fill="#fff" stroke="#007782"/>
+          <text x="557" y="71" text-anchor="middle" font-size="10.5" font-weight="700" fill="#007782">PC (VLAN 10)</text>
+          <text x="557" y="86" text-anchor="middle" font-size="10" fill="#2c3e50">192.168.1.2</text>
+          <line x1="455" y1="74" x2="505" y2="74" stroke="#007782" stroke-width="2" stroke-dasharray="4"/>
+          <text x="478" y="132" text-anchor="middle" font-size="11" fill="#2c3e50">Muestra IPs, VLANs, protocolos y flujo.</text>
+          <text x="478" y="152" text-anchor="middle" font-size="10.5" fill="#005c65" font-weight="600">Herramientas: Packet Tracer, SolarWinds</text>
+        </svg>
+      `,
+      osLayers: `
+        <svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="90" y="12" width="380" height="36" rx="8" fill="#007782"/><text x="280" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1. USUARIO (Tú interactuando con el equipo)</text>
+          <rect x="90" y="56" width="380" height="36" rx="8" fill="#2b959e"/><text x="280" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2. APLICACIONES (Navegador, Word, Juegos)</text>
+          <rect x="90" y="100" width="380" height="36" rx="8" fill="#2c3e50"/><text x="280" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3. SISTEMA OPERATIVO (Intermediario: Windows, Linux)</text>
+          <rect x="90" y="144" width="380" height="36" rx="8" fill="#7f8c8d"/><text x="280" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4. HARDWARE (CPU, RAM, Disco, Teclado)</text>
+        </svg>
+      `,
+      hypervisors: `
+        <svg viewBox="0 0 640 195" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tipo 1 -->
+          <rect x="15" y="12" width="295" height="172" rx="10" fill="#e6f2f3" stroke="#007782" stroke-width="2"/>
+          <text x="162" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#005c65">HIPERVISOR TIPO 1 (Bare Metal)</text>
+          <rect x="35" y="48" width="115" height="34" rx="6" fill="#fff" stroke="#007782"/><text x="92" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#2c3e50">VM 1 (Windows)</text>
+          <rect x="170" y="48" width="115" height="34" rx="6" fill="#fff" stroke="#007782"/><text x="227" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#2c3e50">VM 2 (Ubuntu)</text>
+          <rect x="35" y="92" width="250" height="34" rx="6" fill="#007782"/><text x="160" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Hipervisor (ESXi / Hyper-V)</text>
+          <rect x="35" y="134" width="250" height="34" rx="6" fill="#2c3e50"/><text x="160" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">HARDWARE FÍSICO (Directo)</text>
+          <!-- Tipo 2 -->
+          <rect x="330" y="12" width="295" height="172" rx="10" fill="#fff" stroke="#e0e6ed" stroke-width="2"/>
+          <text x="477" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#2c3e50">HIPERVISOR TIPO 2 (Hosted)</text>
+          <rect x="350" y="44" width="115" height="28" rx="6" fill="#f4f6f8" stroke="#7f8c8d"/><text x="407" y="62" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">VM 1</text>
+          <rect x="485" y="44" width="115" height="28" rx="6" fill="#f4f6f8" stroke="#7f8c8d"/><text x="542" y="62" text-anchor="middle" font-size="11" font-weight="600" fill="#2c3e50">VM 2</text>
+          <rect x="350" y="78" width="250" height="28" rx="6" fill="#007782"/><text x="475" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">VirtualBox / VMware Workstation</text>
+          <rect x="350" y="112" width="250" height="28" rx="6" fill="#7f8c8d"/><text x="475" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Sistema Operativo Anfitrión (ej. Windows)</text>
+          <rect x="350" y="146" width="250" height="26" rx="6" fill="#2c3e50"/><text x="475" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">HARDWARE FÍSICO</text>
+        </svg>
+      `,
+      osLifecycle: `
+        <svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="55" x2="640" y2="55" stroke="#007782" stroke-width="4"/>
+          <circle cx="70" cy="55" r="14" fill="#7f8c8d"/><text x="70" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#2c3e50">1. Desarrollo</text><text x="70" y="90" text-anchor="middle" font-size="10" fill="#7f8c8d">Pruebas internas</text>
+          <circle cx="205" cy="55" r="14" fill="#2b959e"/><text x="205" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#2c3e50">2. Lanzamiento</text><text x="205" y="90" text-anchor="middle" font-size="10" fill="#7f8c8d">Primera versión</text>
+          <circle cx="340" cy="55" r="14" fill="#27ae60"/><text x="340" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5e38">3. Soporte Activo</text><text x="340" y="90" text-anchor="middle" font-size="10" fill="#1b5e38">Funciones + Seguridad</text>
+          <circle cx="475" cy="55" r="14" fill="#f39c12"/><text x="475" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#b7791f">4. Soporte Extendido</text><text x="475" y="90" text-anchor="middle" font-size="10" fill="#b7791f">Solo seguridad</text>
+          <circle cx="610" cy="55" r="14" fill="#e74c3c"/><text x="610" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#c0392b">5. Fin de Vida (EOL)</text><text x="610" y="90" text-anchor="middle" font-size="10" fill="#c0392b">Sin parches</text>
+        </svg>
+      `,
+      cronSchema: `
+        <svg viewBox="0 0 650 155" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="630" height="135" rx="10" fill="#2c3e50"/>
+          <text x="325" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#e6f2f3">FORMATO DE CRON (Ejemplo: copia diaria a las 03:00 AM)</text>
+          <rect x="30" y="50" width="65" height="36" rx="6" fill="#007782"/><text x="62" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">0</text>
+          <rect x="105" y="50" width="65" height="36" rx="6" fill="#007782"/><text x="137" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">3</text>
+          <rect x="180" y="50" width="65" height="36" rx="6" fill="#27ae60"/><text x="212" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">*</text>
+          <rect x="255" y="50" width="65" height="36" rx="6" fill="#27ae60"/><text x="287" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">*</text>
+          <rect x="330" y="50" width="65" height="36" rx="6" fill="#27ae60"/><text x="362" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">*</text>
+          <rect x="410" y="50" width="215" height="36" rx="6" fill="#34495e" stroke="#7f8c8d"/><text x="517" y="73" text-anchor="middle" font-size="12" font-family="monospace" fill="#f1c40f">rsync -av /origen /backup</text>
+          <text x="62" y="108" text-anchor="middle" font-size="10.5" fill="#fff">Minuto</text><text x="62" y="124" text-anchor="middle" font-size="9.5" fill="#bdc3c7">(0-59)</text>
+          <text x="137" y="108" text-anchor="middle" font-size="10.5" fill="#fff">Hora</text><text x="137" y="124" text-anchor="middle" font-size="9.5" fill="#bdc3c7">(0-23)</text>
+          <text x="212" y="108" text-anchor="middle" font-size="10.5" fill="#fff">Día mes</text><text x="212" y="124" text-anchor="middle" font-size="9.5" fill="#bdc3c7">(1-31)</text>
+          <text x="287" y="108" text-anchor="middle" font-size="10.5" fill="#fff">Mes</text><text x="287" y="124" text-anchor="middle" font-size="9.5" fill="#bdc3c7">(1-12)</text>
+          <text x="362" y="108" text-anchor="middle" font-size="10.5" fill="#fff">Día sem.</text><text x="362" y="124" text-anchor="middle" font-size="9.5" fill="#bdc3c7">(0-7)</text>
+          <text x="517" y="112" text-anchor="middle" font-size="11" fill="#f1c40f">Comando a ejecutar</text>
+        </svg>
+      `,
+      linuxPerms: `
+        <svg viewBox="0 0 640 175" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="620" height="155" rx="10" fill="#fff" stroke="#e0e6ed" stroke-width="2"/>
+          <text x="320" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#007782">PERMISOS EN LINUX: Ejemplo sudo chmod 755 archivo (-rwxr-xr-x)</text>
+          <!-- Propietario -->
+          <rect x="30" y="50" width="175" height="96" rx="8" fill="#e6f2f3" stroke="#007782" stroke-width="2"/>
+          <text x="117" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#005c65">PROPIETARIO = 7</text>
+          <text x="117" y="96" text-anchor="middle" font-size="18" font-family="monospace" font-weight="800" fill="#2c3e50">r w x</text>
+          <text x="117" y="118" text-anchor="middle" font-size="11" fill="#2c3e50">4 + 2 + 1 = 7</text>
+          <text x="117" y="135" text-anchor="middle" font-size="10" fill="#7f8c8d">Lee, escribe y ejecuta</text>
+          <!-- Grupo -->
+          <rect x="232" y="50" width="175" height="96" rx="8" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+          <text x="320" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e38">GRUPO = 5</text>
+          <text x="320" y="96" text-anchor="middle" font-size="18" font-family="monospace" font-weight="800" fill="#2c3e50">r - x</text>
+          <text x="320" y="118" text-anchor="middle" font-size="11" fill="#2c3e50">4 + 0 + 1 = 5</text>
+          <text x="320" y="135" text-anchor="middle" font-size="10" fill="#7f8c8d">Lee y ejecuta</text>
+          <!-- Otros -->
+          <rect x="434" y="50" width="175" height="96" rx="8" fill="#f4f6f8" stroke="#7f8c8d" stroke-width="2"/>
+          <text x="521" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#2c3e50">OTROS = 5</text>
+          <text x="521" y="96" text-anchor="middle" font-size="18" font-family="monospace" font-weight="800" fill="#2c3e50">r - x</text>
+          <text x="521" y="118" text-anchor="middle" font-size="11" fill="#2c3e50">4 + 0 + 1 = 5</text>
+          <text x="521" y="135" text-anchor="middle" font-size="10" fill="#7f8c8d">Lee y ejecuta</text>
+        </svg>
+      `,
+      tcpIpModel: `
+        <svg viewBox="0 0 650 205" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="14" width="240" height="38" rx="8" fill="#007782"/><text x="140" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4. Capa de Aplicación</text>
+          <rect x="280" y="14" width="350" height="38" rx="8" fill="#e6f2f3" stroke="#007782"/><text x="455" y="38" text-anchor="middle" font-size="11.5" fill="#2c3e50">HTTP, FTP, SMTP, DNS, DHCP, SSH</text>
+
+          <rect x="20" y="60" width="240" height="38" rx="8" fill="#2b959e"/><text x="140" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3. Capa de Transporte</text>
+          <rect x="280" y="60" width="350" height="38" rx="8" fill="#f4f6f8" stroke="#2b959e"/><text x="455" y="84" text-anchor="middle" font-size="11.5" fill="#2c3e50">TCP (fiable, ordenado) · UDP (rápido, streaming)</text>
+
+          <rect x="20" y="106" width="240" height="38" rx="8" fill="#2c3e50"/><text x="140" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2. Capa de Internet</text>
+          <rect x="280" y="106" width="350" height="38" rx="8" fill="#f4f6f8" stroke="#2c3e50"/><text x="455" y="130" text-anchor="middle" font-size="11.5" fill="#2c3e50">IP (IPv4/IPv6), ICMP (ping), ARP (IP → MAC)</text>
+
+          <rect x="20" y="152" width="240" height="38" rx="8" fill="#27ae60"/><text x="140" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1. Capa de Enlace de Datos</text>
+          <rect x="280" y="152" width="350" height="38" rx="8" fill="#eafaf1" stroke="#27ae60"/><text x="455" y="176" text-anchor="middle" font-size="11.5" fill="#1b5e38">Ethernet, Wi-Fi, PPP (tramas por cable/ondas)</text>
+        </svg>
+      `,
+      firewallDiagram: `
+        <svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="45" width="135" height="75" rx="10" fill="#fceceb" stroke="#e74c3c" stroke-width="2"/>
+          <text x="87" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">INTERNET</text>
+          <text x="87" y="98" text-anchor="middle" font-size="11" fill="#8c2318">Tráfico entrante</text>
+
+          <rect x="255" y="20" width="130" height="125" rx="10" fill="#007782"/>
+          <text x="320" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">CORTAFUEGOS</text>
+          <text x="320" y="74" text-anchor="middle" font-size="11" fill="#e6f2f3">UFW / Windows</text>
+          <text x="320" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#a9f5bc">✔ ALLOW 22 (SSH)</text>
+          <text x="320" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#a9f5bc">✔ ALLOW 443</text>
+          <text x="320" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#ffb8b8">✖ DENY Otros</text>
+
+          <rect x="485" y="45" width="135" height="75" rx="10" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+          <text x="552" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e38">SERVIDOR / PC</text>
+          <text x="552" y="98" text-anchor="middle" font-size="11" fill="#1b5e38">Red protegida</text>
+
+          <line x1="155" y1="82" x2="250" y2="82" stroke="#e74c3c" stroke-width="3"/>
+          <polygon points="254,82 244,76 244,88" fill="#e74c3c"/>
+          <line x1="385" y1="82" x2="480" y2="82" stroke="#27ae60" stroke-width="3"/>
+          <polygon points="484,82 474,76 474,88" fill="#27ae60"/>
+        </svg>
+      `,
+      sftpVsFtp: `
+        <svg viewBox="0 0 640 155" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="15" width="290" height="125" rx="10" fill="#fceceb" stroke="#e74c3c" stroke-width="2"/>
+          <text x="160" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">FTP (Sin cifrar)</text>
+          <text x="160" y="72" text-anchor="middle" font-size="12" fill="#2c3e50">Cliente ──► datos visibles ──► Servidor</text>
+          <text x="160" y="102" text-anchor="middle" font-size="11" fill="#8c2318">⚠ Alguien en la red puede leer</text>
+          <text x="160" y="118" text-anchor="middle" font-size="11" fill="#8c2318">contraseñas y archivos en texto plano.</text>
+
+          <rect x="335" y="15" width="290" height="125" rx="10" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+          <text x="480" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e38">SFTP (Sobre SSH · Cifrado 🔒)</text>
+          <text x="480" y="72" text-anchor="middle" font-size="12" fill="#1b5e38">Cliente ══ [Túnel SSH] ══► Servidor</text>
+          <text x="480" y="102" text-anchor="middle" font-size="11" fill="#1b5e38">✔ Cifra los datos en tránsito y admite</text>
+          <text x="480" y="118" text-anchor="middle" font-size="11" fill="#1b5e38">autenticación con claves SSH.</text>
+        </svg>
+      `,
+      autopsyFlow: `
+        <svg viewBox="0 0 660 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="25" width="140" height="68" rx="8" fill="#e6f2f3" stroke="#007782" stroke-width="2"/>
+          <text x="82" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#005c65">1. Preparar datos</text>
+          <text x="82" y="74" text-anchor="middle" font-size="10" fill="#2c3e50">Carpeta o imagen (dd/FTK)</text>
+
+          <rect x="176" y="25" width="140" height="68" rx="8" fill="#e6f2f3" stroke="#007782" stroke-width="2"/>
+          <text x="246" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#005c65">2. Crear Caso</text>
+          <text x="246" y="74" text-anchor="middle" font-size="10" fill="#2c3e50">Fuente + módulos</text>
+
+          <rect x="340" y="25" width="140" height="68" rx="8" fill="#007782"/>
+          <text x="410" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">3. Analizar</text>
+          <text x="410" y="74" text-anchor="middle" font-size="10" fill="#e6f2f3">Eliminados, EXIF, textos</text>
+
+          <rect x="504" y="25" width="140" height="68" rx="8" fill="#eafaf1" stroke="#27ae60" stroke-width="2"/>
+          <text x="574" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e38">4. Informe</text>
+          <text x="574" y="74" text-anchor="middle" font-size="10" fill="#1b5e38">Exportar HTML / TXT</text>
+
+          <line x1="152" y1="59" x2="174" y2="59" stroke="#007782" stroke-width="2.5"/>
+          <line x1="316" y1="59" x2="338" y2="59" stroke="#007782" stroke-width="2.5"/>
+          <line x1="480" y1="59" x2="502" y2="59" stroke="#27ae60" stroke-width="2.5"/>
+        </svg>
+      `
+    };
+
+    /* =========================================================================
+       2. TEMARIO COMPLETO (MODO GUIADO) + BANCO DE 136 PREGUNTAS VALIDADAS
+       ========================================================================= */
+    const TOPICS = [
+      {
+        id: "t1",
+        shortNum: "Tema 0 y 1",
+        title: "Historia, Hardware, Seguridad Laboral y Redes",
+        subtitle: "Desde el ábaco y la arquitectura Von Neumann hasta los componentes del PC, la ergonomía en el trabajo y cómo se diseñan las redes locales.",
+        sections: [
+          {
+            title: "1.1. ¿Qué es un sistema informático y cómo funciona por dentro? (Von Neumann)",
+            body: `
+              <p>Un <strong>sistema informático</strong> es el conjunto formado por dos piezas que se necesitan mutuamente: el <strong>hardware</strong> (todo lo físico que puedes tocar, como la pantalla, el teclado o la CPU) y el <strong>software</strong> (la parte lógica e intangible: los programas y datos que le dicen al hardware qué hacer).</p>
+              <p>Casi todos los ordenadores actuales siguen la <strong>arquitectura Von Neumann</strong> (propuesta en 1945). Su gran idea fue guardar tanto los <em>datos</em> como las <em>instrucciones del programa</em> en la misma memoria principal. La <strong>CPU</strong> (el cerebro) se divide en dos partes clave: la <strong>Unidad de Control (UC)</strong>, que lee las instrucciones y dirige al resto de componentes, y la <strong>Unidad Aritmético-Lógica (ALU)</strong>, que hace las sumas, restas y comparaciones lógicas (AND, OR). Además, dentro de la CPU está el <strong>contador de programa</strong>, que apunta siempre a la dirección de la siguiente instrucción que toca ejecutar.</p>
+              <p>Cada instrucción sigue un ciclo de 4 fases: <strong>1. Búsqueda (fetch)</strong> → <strong>2. Decodificación (decode)</strong> → <strong>3. Ejecución (execute)</strong> → <strong>4. Almacenamiento (store)</strong>. ¿Su principal problema? El llamado <strong>cuello de botella de Von Neumann</strong>: como los datos y las instrucciones viajan por el mismo bus de comunicación, la CPU a veces tiene que esperar a que lleguen por ese único carril.</p>
+            `,
+            analogy: "Imagina una cocina (CPU): el chef principal es la Unidad de Control que lee la receta (programa) y da órdenes; el cocinero que corta y mezcla es la ALU; la despensa es la Memoria. Si solo hay una puerta estrecha entre la despensa y la cocina, se forma atasco: ese es el cuello de botella de Von Neumann.",
+            svg: "vonNeumann",
+            caption: "Esquema de la Arquitectura Von Neumann y su ciclo de 4 fases.",
+            qIds: ["t1_q1", "t1_q2", "t1_q3", "t1_q4", "t1_q5", "t1_q6", "t1_q7"]
+          },
+          {
+            title: "1.2. Memorias, Almacenamiento y Ergonomía en el puesto de trabajo",
+            body: `
+              <p>En un ordenador hay dos tipos de memoria muy fáciles de distinguir: la <strong>RAM</strong> es una memoria <strong>volátil</strong> (rápida, donde se cargan los programas abiertos, pero se borra por completo en cuanto apagas el equipo). En cambio, la memoria <strong>no volátil</strong> (como la <strong>ROM</strong>, <strong>EPROM</strong> borrable por luz ultravioleta, y su evolución moderna la <strong>memoria Flash</strong> usada en BIOS/UEFI y pendrives) conserva los datos aunque no haya electricidad.</p>
+              <p>Para guardar tus archivos a largo plazo usamos discos: los <strong>HDD</strong> tradicionales usan platos magnéticos que giran (más lentos, pero baratos por GB), mientras que los <strong>SSD</strong> (como los NVMe) usan chips de memoria Flash <strong>sin partes móviles</strong>, por lo que son mucho más rápidos, silenciosos y resistentes.</p>
+              <p>Trabajar muchas horas frente al ordenador también requiere cuidar la salud. En España, la <strong>Ley 31/1995 de Prevención de Riesgos Laborales</strong> (apoyada en el <strong>artículo 40.2 de la Constitución</strong>) protege al trabajador. Buenas prácticas esenciales: mantener la espalda recta con soporte lumbar, las muñecas rectas (usando el <strong>reposamuñecas solo en las pausas</strong>, no presionando al teclear), colocar el borde superior del monitor a la altura de los ojos y hacer <strong>pausas activas de 5 a 8 minutos cada 60-90 minutos</strong>.</p>
+            `,
+            analogy: "La RAM es tu mesa de escritorio: cuanto más grande, más libros abiertos puedes tener a la vez, pero al final del día se recoge todo. El SSD o HDD es la estantería donde guardas los libros para mañana.",
+            svg: "hddVsSsd",
+            caption: "Diferencia visual entre un disco duro mecánico (HDD) y una unidad de estado sólido (SSD).",
+            qIds: ["t1_q8", "t1_q9", "t1_q10", "t1_q11", "t1_q12", "t1_q13", "t1_q14"]
+          },
+          {
+            title: "1.3. Redes Informáticas, Topologías, Cables y Mapas (Físico vs Lógico)",
+            body: `
+              <p>Una <strong>red informática</strong> conecta dispositivos para compartir archivos, impresoras o Internet. Según su tamaño, de mayor a menor extensión tenemos: <strong>WAN</strong> (países/continentes, como Internet) > <strong>MAN</strong> (una ciudad) > <strong>LAN/WLAN</strong> (una casa u oficina) > <strong>PAN</strong> (alcance personal, como tu reloj inteligente conectado al móvil por Bluetooth).</p>
+              <p>Para conectar equipos usamos dispositivos clave: el <strong>Switch</strong> conecta equipos dentro de la misma red local, mientras que el <strong>Router</strong> conecta redes distintas entre sí (por ejemplo, tu casa con Internet). En cuanto a cables, el más usado en LAN es el <strong>par trenzado (UTP/STP)</strong> con conector <strong>RJ45</strong> de 8 pines; los cables <strong>coaxiales</strong> antiguos usan conectores <strong>BNC</strong>, y la <strong>fibra óptica</strong> usa conectores SC, LC o ST.</p>
+              <p>La forma en que se conectan los equipos se llama <strong>topología</strong>: <strong>Estrella</strong> (todos a un switch central, la más común en LAN), <strong>Bus</strong> (un único cable), <strong>Anillo</strong> (bucle cerrado), <strong>Malla</strong> (todos conectados entre sí para máxima redundancia) y <strong>Árbol</strong> (combina estrella y bus de forma jerárquica). Por último, para documentar una red hacemos dos planos: el <strong>Mapa Físico</strong> (dónde están los muebles, racks y cables) y el <strong>Mapa Lógico</strong> (direcciones IP, subredes, VLANs y cómo viajan los datos).</p>
+            `,
+            analogy: "El Mapa Físico es el plano de arquitectura de un edificio con sus enchufes y pasillos; el Mapa Lógico es el directorio de despachos que indica qué departamento y número de teléfono (IP) tiene cada persona.",
+            svg: "topologies",
+            caption: "Principales topologías de red: Bus, Estrella, Anillo, Malla y Árbol.",
+            extraSvgs: ["connectors", "mapsPhysicalLogical"],
+            qIds: ["t1_q15", "t1_q16", "t1_q17", "t1_q18", "t1_q19", "t1_q20", "t1_q21", "t1_q22", "t1_q23", "t1_q24"]
+          }
+        ]
+      },
+      {
+        id: "t2",
+        shortNum: "Tema 2",
+        title: "Sistemas Operativos, Virtualización e Instalación",
+        subtitle: "Qué hace el sistema operativo por ti, su evolución histórica, cómo ejecutar varios ordenadores dentro de uno (virtualización) y cómo documentar incidencias.",
+        sections: [
+          {
+            title: "2.1. Funciones del Sistema Operativo y su Historia",
+            body: `
+              <p>El <strong>Sistema Operativo (SO)</strong> es el software más importante del equipo: actúa como <strong>intermediario entre el hardware y las aplicaciones</strong>. Sus funciones principales son:</p>
+              <ul>
+                <li><strong>Gestión y planificación de procesos:</strong> decide qué programa usa la CPU, en qué orden y durante cuánto tiempo, coordinándolos para que no choquen entre sí.</li>
+                <li><strong>Gestión de memoria:</strong> reparte la RAM y usa <strong>memoria virtual</strong> (mediante técnicas como la <strong>paginación</strong>, que divide la memoria en bloques llamados páginas) para simular más memoria de la físicamente instalada.</li>
+                <li><strong>Sistema de archivos:</strong> organiza los datos en archivos y carpetas para guardarlos y recuperarlos.</li>
+                <li><strong>Interfaz de usuario:</strong> puede ser visual con ventanas e iconos (<strong>GUI</strong>) o mediante comandos escritos en texto (<strong>CLI</strong>).</li>
+              </ul>
+              <p>En su historia, <strong>MS-DOS (1981)</strong> fue el gran estándar inicial de línea de comandos para PCs; en los <strong>años 90</strong> llegaron dos hitos clave: <strong>Windows 3.0</strong> (GUI popular compatible con MS-DOS) y el kernel de <strong>Linux (1991)</strong> creado por <strong>Linus Torvalds</strong>. A diferencia del código cerrado (Windows, macOS), el <strong>código abierto</strong> (Linux) permite examinar, modificar y distribuir el software libremente.</p>
+            `,
+            analogy: "El Sistema Operativo es como el director de una orquesta: los músicos son el hardware (CPU, RAM, disco) y las partituras son las aplicaciones. Sin el director, cada músico tocaría a su aire y sería un caos.",
+            svg: "osLayers",
+            caption: "El Sistema Operativo como capa intermediaria entre las aplicaciones y el hardware.",
+            qIds: ["t2_q1", "t2_q2", "t2_q3", "t2_q4", "t2_q5", "t2_q6", "t2_q7", "t2_q8", "t2_q9", "t2_q10", "t2_q11"]
+          },
+          {
+            title: "2.2. Virtualización, Ciclo de Vida (LTS), Instalación y Documentación",
+            body: `
+              <p>La <strong>virtualización</strong> permite crear versiones virtuales de ordenadores completos (<strong>máquinas virtuales o VM</strong>) dentro de un único servidor físico, ahorrando costes y espacio. El software que crea y gestiona estas máquinas se llama <strong>Hipervisor (VMM)</strong> y existen dos tipos: <strong>Tipo 1 (bare metal)</strong>, que se instala directamente sobre el hardware (como <em>VMware ESXi</em> o <em>Hyper-V</em>), y <strong>Tipo 2 (hosted)</strong>, que se instala como un programa más sobre tu Windows o Linux (como <em>VirtualBox</em> o <em>VMware Workstation</em>). Para gestionar muchas máquinas de forma centralizada se usan administradores como <strong>VMware vCenter</strong>.</p>
+              <p>Mantener el SO actualizado es vital: no actualizar deja abiertas brechas de seguridad frente a malware y ransomware. Todo SO sigue un <strong>ciclo de vida</strong>: Desarrollo → Lanzamiento → Soporte Activo → <strong>Soporte Extendido</strong> (solo recibe parches de seguridad, ya no nuevas funciones) → Fin de Vida (EOL). Por eso en empresas se prefieren versiones <strong>LTS (Long Term Support)</strong>, que ofrecen soporte prolongado (5 a 10 años) y gran estabilidad.</p>
+              <p>Al instalar sistemas como Kali Linux o Ubuntu, se instala el cargador de arranque <strong>GRUB</strong> y los registros de instalación se pueden revisar en <code>/var/log/installer</code>. Finalmente, cuando ocurre un fallo y redactamos la <strong>documentación de incidencias</strong>, el paso <strong>Prevención futura</strong> sirve para analizar la causa raíz y evitar que vuelva a pasar, cerrando el proceso con la última etapa: <strong>Documentación de seguimiento</strong>.</p>
+            `,
+            analogy: "Un hipervisor Tipo 1 es como construir un edificio de apartamentos directamente sobre el terreno (máxima eficiencia); un Tipo 2 es como poner una tienda de campaña dentro de tu propia casa.",
+            svg: "hypervisors",
+            caption: "Comparativa entre Hipervisor Tipo 1 (Bare Metal) y Tipo 2 (Hosted).",
+            extraSvgs: ["osLifecycle"],
+            qIds: ["t2_q12", "t2_q13", "t2_q14", "t2_q15", "t2_q16", "t2_q17", "t2_q18", "t2_q19", "t2_q20"]
+          }
+        ]
+      },
+      {
+        id: "t3",
+        shortNum: "Tema 3",
+        title: "Gestión de Sistemas, Copias, Discos y Automatización",
+        subtitle: "Domina PowerShell en Windows y Bash en Ubuntu, las herramientas gráficas, las copias de seguridad, las particiones de disco y las tareas programadas.",
+        sections: [
+          {
+            title: "3.1. Comandos (PowerShell y Bash) frente a Entornos Gráficos",
+            body: `
+              <p>Para administrar un ordenador existen dos caminos complementarios: los <strong>entornos gráficos (GUI)</strong>, muy intuitivos para tareas diarias pero menos flexibles para tareas avanzadas, y la <strong>línea de comandos (CLI)</strong>, ideal para <strong>automatizar tareas repetitivas</strong> mediante scripts.</p>
+              <ul>
+                <li><strong>PowerShell (Windows):</strong> usa scripts con extensión <code>.ps1</code>. Comandos clave: <code>Get-ChildItem</code> (listar archivos), <code>Set-Location</code> (cambiar de carpeta), <code>Get-Process</code> (ver procesos), <code>Stop-Process</code> (cerrar un proceso), <code>New-LocalUser</code> (crear usuario) y <code>Clear-EventLog</code> (limpiar registros de eventos).</li>
+                <li><strong>Bash (Ubuntu/Linux):</strong> usa scripts con extensión <code>.sh</code>. Comandos clave: <code>ls</code> (listar), <code>cd</code> (cambiar de carpeta), <code>ps aux</code> (ver procesos), <code>kill</code> (cerrar proceso) y <code>adduser</code> (crear usuario).</li>
+              </ul>
+              <p>En modo gráfico, en Windows puedes abrir Configuración rápidamente con <code>Win + I</code>, usar el <strong>Panel de control</strong> (hardware/firewall) y el <strong>Administrador de tareas</strong> (<code>Ctrl + Shift + Esc</code>) para ver CPU y RAM. En Ubuntu, su equivalente visual es el <strong>Monitor del sistema</strong>.</p>
+            `,
+            analogy: "El entorno gráfico es como pedir comida señalando fotos en un menú (fácil y rápido para una vez). La línea de comandos es como escribir una receta automática que cocina 100 platos iguales con un solo botón.",
+            qIds: ["t3_q1", "t3_q2", "t3_q3", "t3_q4", "t3_q5", "t3_q6", "t3_q7", "t3_q8", "t3_q9", "t3_q10", "t3_q11"]
+          },
+          {
+            title: "3.2. Copias de Seguridad, Administración de Discos y Tareas Automáticas",
+            body: `
+              <p>Las <strong>copias de seguridad (backups)</strong> protegen tus datos frente a fallos de disco, errores humanos o ransomware. Es fundamental guardar una copia en una <strong>ubicación diferente</strong> (como la nube o un disco externo en otro edificio) para sobrevivir a incendios o inundaciones. En Windows 10 existe <strong>Historial de archivos</strong> para respaldos automáticos de archivos personales; en Ubuntu destacan <strong>Deja Dup</strong> (gráfico), <code>rsync</code> (terminal local) y <code>rclone</code> (sincronización con Google Drive, Dropbox, etc.).</p>
+              <p>Para gestionar particiones y discos, Windows ofrece el <strong>Administrador de discos</strong> (<code>diskmgmt.msc</code>) y la herramienta de consola <code>diskpart</code> (donde el comando <code>clean</code> elimina todas las particiones de un disco). En Ubuntu tenemos la utilidad gráfica <strong>Discos</strong> y comandos como <code>lsblk</code> (ver discos y particiones), <code>fdisk</code> y <code>parted</code> (especial para discos grandes). Para que una partición se monte automáticamente cada vez que enciendes Ubuntu, se añade al archivo <code>/etc/fstab</code>.</p>
+              <p>Para programar tareas sin tener que acordarte, Windows usa el <strong>Programador de tareas</strong> (<code>taskschd.msc</code>), mientras que Ubuntu usa <strong>Cron</strong> (<code>crontab -e</code>) para tareas periódicas y <strong>at</strong> (que requiere habilitar el servicio <code>atd</code>) para tareas únicas a una hora concreta.</p>
+            `,
+            analogy: "Cron es como la alarma de tu móvil configurada para sonar todos los días a las 3:00 AM, mientras que 'at' es un recordatorio único para hoy a las 11:00 PM.",
+            svg: "cronSchema",
+            caption: "Los 5 campos de tiempo de Cron y un ejemplo práctico de copia diaria a las 3:00 AM.",
+            qIds: ["t3_q12", "t3_q13", "t3_q14", "t3_q15", "t3_q16", "t3_q17", "t3_q18", "t3_q19", "t3_q20"]
+          }
+        ]
+      },
+      {
+        id: "t4",
+        shortNum: "Tema 4",
+        title: "Configuración, Usuarios, Permisos, Seguridad, Logs y Monitorización",
+        subtitle: "Aprende a controlar quién entra al sistema, qué puede tocar, cómo protegerlo, cómo leer los diarios de errores (logs) y vigilar su rendimiento.",
+        sections: [
+          {
+            title: "4.1. Usuarios, Grupos, Permisos y Seguridad del Sistema",
+            body: `
+              <p>Crear cuentas de <strong>usuario</strong> y organizarlas en <strong>grupos</strong> evita que alguien sin permiso borre archivos importantes. En Windows 10 se crean desde <em>Configuración > Cuentas > Familia y otras personas</em>. Los grupos clave son <strong>Administradores</strong> (control total), <strong>Usuarios</strong> (estándar) e <strong>Invitados</strong> (acceso temporal muy limitado).</p>
+              <p>En Ubuntu, desde la terminal creamos usuarios con <code>sudo adduser nombre</code>, grupos con <code>sudo groupadd grupo</code> y añadimos un usuario a un grupo con <code>sudo usermod -aG grupo usuario</code>. El grupo <code>sudo</code> da privilegios de administrador y el grupo <code>adm</code> permite leer los logs del sistema.</p>
+              <p>Los <strong>permisos</strong> en Linux se dividen en 3 niveles: <strong>Propietario, Grupo y Otros</strong>, con tres letras: <code>r</code> (lectura=4), <code>w</code> (escritura=2) y <code>x</code> (ejecución=1, o entrar a una carpeta). Se ven con <code>ls -l</code>, se cambian con <code>chmod</code> y el dueño se cambia con <code>chown</code>. En Windows el nivel máximo es <strong>Control total</strong>. Para proteger el equipo, Windows incluye <strong>Windows Defender</strong> (antivirus en tiempo real) y <strong>BitLocker</strong> (cifrado de disco completo); en Ubuntu actualizamos con <code>sudo apt update && sudo apt upgrade</code> y podemos cifrar carpetas gráficamente con <strong>Gnome EncFS Manager</strong>.</p>
+            `,
+            analogy: "Los permisos son como las llaves de un edificio: el Propietario (dueño) tiene llave maestra (rwx), el Grupo (compañeros de piso) puede entrar y mirar (r-x), y Otros (vecinos) solo lo que tú decidas.",
+            svg: "linuxPerms",
+            caption: "Desglose visual de permisos numéricos y simbólicos en Linux (chmod 755).",
+            qIds: ["t4_q1", "t4_q2", "t4_q3", "t4_q4", "t4_q5", "t4_q6", "t4_q7", "t4_q8", "t4_q9", "t4_q10"]
+          },
+          {
+            title: "4.2. Servicios vs Procesos, Registros (Logs) y Monitorización",
+            body: `
+              <p>Un <strong>proceso</strong> es un programa en ejecución con el que normalmente interactúas (como abrir un navegador). Un <strong>servicio</strong> es un proceso especial que arranca automáticamente con el sistema y trabaja en <strong>segundo plano</strong> sin molestar al usuario (como la red o las actualizaciones). En Windows los gestionas con <code>services.msc</code> (eligiendo inicio Automático, Manual o Deshabilitado). En Ubuntu los gestionas con <code>systemctl</code> (start, stop, enable, disable) y si un proceso se queda colgado lo cierras con <code>kill</code> o <code>kill -9 PID</code>.</p>
+              <p>Los <strong>logs (registros)</strong> son el "diario de a bordo" donde el sistema apunta todo lo que ocurre. En Windows se ven en el <strong>Visor de eventos</strong> (la sección <em>Seguridad</em> guarda los inicios de sesión). En Ubuntu todos los logs viven en <code>/var/log</code>: <code>syslog</code> (general), <code>auth.log</code> (autenticación) y <code>kern.log</code> / <code>dmesg</code> (mensajes del kernel). Puedes verlos en vivo con <code>tail -f</code>, rotarlos manualmente con <code>sudo logrotate -f /etc/logrotate.conf</code> y centralizarlos entre servidores con <strong>rsyslog</strong>.</p>
+              <p>Para vigilar la salud del equipo (monitorización), Windows ofrece el <strong>Administrador de tareas</strong> (básico), el <strong>Monitor de recursos</strong> (detalle por proceso) y el <strong>Monitor de rendimiento</strong> (<code>perfmon</code>, para gráficos históricos). En Ubuntu usamos <code>top</code> / <code>htop</code> (procesos en tiempo real), <code>iostat</code> (rendimiento de disco) y el gráfico <strong>GNOME System Monitor</strong>.</p>
+            `,
+            analogy: "Un proceso es un coche que tú conduces; un servicio es el sistema eléctrico del coche que funciona solo desde que giras la llave. Los logs son la caja negra del avión que te dice exactamente qué falló.",
+            qIds: ["t4_q11", "t4_q12", "t4_q13", "t4_q14", "t4_q15", "t4_q16", "t4_q17", "t4_q18", "t4_q19", "t4_q20"]
+          }
+        ]
+      },
+      {
+        id: "t5",
+        shortNum: "Tema 5",
+        title: "Conexión de Sistemas en Red (TCP/IP, Diagnóstico y VPN)",
+        subtitle: "Entiende cómo viajan los datos por Internet con TCP/IP, cómo configurar IPs, diagnosticar fallos de red y cifrar tus comunicaciones.",
+        sections: [
+          {
+            title: "5.1. El Modelo TCP/IP y los Parámetros Básicos de Red",
+            body: `
+              <p>El modelo <strong>TCP/IP</strong> es el idioma universal que permite que ordenadores, móviles y servidores distintos hablen entre sí. Se divide en 4 capas: <strong>Aplicación</strong> (HTTP para web, FTP para archivos, DNS, SSH), <strong>Transporte</strong> (<strong>TCP</strong> garantiza entrega fiable y ordenada; <strong>UDP</strong> es ultrarrápido sin garantías, ideal para streaming y juegos), <strong>Internet</strong> (<strong>IP</strong> dirige paquetes entre redes, <strong>ICMP</strong> envía mensajes de control como <code>ping</code>, y <strong>ARP</strong> traduce direcciones IP a direcciones físicas MAC) y <strong>Enlace de datos</strong> (Ethernet y Wi-Fi).</p>
+              <p>Para que un equipo navegue necesita 4 datos: su <strong>Dirección IP</strong> (que puede ser fija o dinámica asignada automáticamente por un servidor <strong>DHCP</strong>), la <strong>Máscara de subred</strong> (indica qué parte de la IP es la red y cuál el dispositivo), la <strong>Puerta de enlace (Gateway)</strong> (el router para salir a Internet) y el <strong>DNS</strong> (traduce nombres como google.com a números IP).</p>
+            `,
+            analogy: "Enviar datos por TCP es como mandar una carta certificada con acuse de recibo (si se pierde, se vuelve a enviar). UDP es como tirar folletos desde un avión: rapidísimo, pero no compruebas quién lo recogió.",
+            svg: "tcpIpModel",
+            caption: "Las 4 capas del Modelo TCP/IP y sus protocolos principales.",
+            qIds: ["t5_q1", "t5_q2", "t5_q3", "t5_q4", "t5_q5"]
+          },
+          {
+            title: "5.2. Configuración, Diagnóstico, Enrutamiento y Seguridad en Red",
+            body: `
+              <p>Cuando falla Internet, los comandos de diagnóstico son tu mejor linterna: en Windows usas <code>ipconfig /all</code> (ver configuración) y <code>ipconfig /release</code> (liberar IP). En ambos sistemas, <code>ping</code> comprueba si hay conexión enviando paquetes ICMP, <code>tracert</code> (Windows) o <code>traceroute</code> (Linux) muestra cada salto hasta el destino para detectar dónde se corta la red, y <code>nslookup</code> (o <code>dig</code> en Linux) diagnostica problemas de DNS. En Windows, los errores de red se revisan en la sección <strong>Sistema</strong> del Visor de eventos.</p>
+              <p>En Ubuntu, las redes se gestionan gráficamente con <strong>NetworkManager</strong> (en terminal: <code>nmcli dev status</code>) y las configuraciones fijas/persistentes se editan en los archivos YAML de <code>/etc/netplan/</code> (ej. <code>01-netcfg.yaml</code>) aplicando cambios con <code>sudo netplan apply</code>. Para monitorizar red en Ubuntu destacan <code>nload</code> (ancho de banda en vivo), <code>ss -tuln</code> (sockets y puertos activos) y <strong>Wireshark</strong> (análisis profundo de paquetes).</p>
+              <p>Para <strong>enrutamiento</strong>, en Windows vemos la tabla con <code>route print</code> y añadimos rutas permanentes con el parámetro <code>-p</code>; en Ubuntu añadimos rutas temporales con <code>sudo ip route add</code>. Para conexiones <strong>VPN</strong> seguras, Windows se configura en <em>Configuración > Red e Internet > VPN</em>, y Ubuntu usa <strong>OpenVPN</strong> o <strong>WireGuard</strong>. Por último, para blindar SSH en Ubuntu se desactivan en <code>/etc/ssh/sshd_config</code> las directivas <code>PermitRootLogin no</code> y <code>PasswordAuthentication no</code>; y en Windows se habilita TLS 1.2 poniendo <code>DWORD Enabled = 1</code> en el Registro.</p>
+            `,
+            analogy: "Si ping es llamar al timbre para ver si alguien contesta, tracert/traceroute es seguir el rastro del cartero calle por calle para ver en qué semáforo se quedó atascado.",
+            qIds: ["t5_q6", "t5_q7", "t5_q8", "t5_q9", "t5_q10", "t5_q11", "t5_q12", "t5_q13", "t5_q14", "t5_q15", "t5_q16", "t5_q17", "t5_q18"]
+          }
+        ]
+      },
+      {
+        id: "t6",
+        shortNum: "Tema 6",
+        title: "Recursos en Red, Servidores, Cortafuegos y Dominios",
+        subtitle: "Cómo compartir carpetas e impresoras, montar servidores web (IIS y Apache), configurar cortafuegos y centralizar redes empresariales con dominios.",
+        sections: [
+          {
+            title: "6.1. Cliente-Servidor, Recursos Compartidos y Servidores Web",
+            body: `
+              <p>En la <strong>estructura cliente-servidor</strong>, varios equipos clientes se conectan a un equipo servidor que les ofrece servicios (archivos, páginas web, bases de datos). Para conectarse a otro ordenador a distancia, Windows usa el protocolo <strong>RDP</strong> (abriendo el cliente con <code>mstsc</code>), mientras que Ubuntu usa <strong>OpenSSH</strong> (<code>ssh</code>) para terminal segura y servidores <strong>VNC</strong> (como <code>tightvncserver</code>) para escritorio gráfico.</p>
+              <p>Para compartir carpetas entre Ubuntu y Windows se usa <strong>Samba</strong>: se configura el recurso en <code>/etc/samba/smb.conf</code> y se añade la contraseña del usuario con <code>sudo smbpasswd -a usuario</code>. En Windows, los permisos de carpeta desde la línea de comandos se gestionan con <code>icacls</code>.</p>
+              <p>Para alojar páginas web, Windows utiliza <strong>IIS</strong> (colocando los archivos en <code>C:\inetpub\wwwroot</code>) y Ubuntu utiliza <strong>Apache</strong> (instalado con <code>sudo apt install apache2</code> y guardando los archivos en <code>/var/www/html</code>). Además, Ubuntu refuerza la seguridad de sus aplicaciones con <strong>AppArmor</strong> (cuyo estado se comprueba con <code>sudo aa-status</code>).</p>
+            `,
+            analogy: "El modelo cliente-servidor es como un restaurante: tú eres el cliente que pide un plato (una web o un archivo) y la cocina es el servidor que lo prepara y te lo sirve.",
+            qIds: ["t6_q1", "t6_q2", "t6_q3", "t6_q4", "t6_q5", "t6_q6", "t6_q7", "t6_q8", "t6_q9"]
+          },
+          {
+            title: "6.2. Cortafuegos (Firewalls) y Gestión de Dominios",
+            body: `
+              <p>Un <strong>cortafuegos (firewall)</strong> es el portero de tu red: filtra el tráfico entrante y saliente según reglas. En Windows, el <strong>Firewall de Windows Defender</strong> permite crear reglas avanzadas desde PowerShell con <code>New-NetFirewallRule</code>. En Ubuntu, <strong>UFW (Uncomplicated Firewall)</strong> simplifica la gestión de <code>iptables</code>: se activa con <code>sudo ufw enable</code> y puedes ver las reglas con su número para borrarlas fácilmente usando <code>sudo ufw status numbered</code>.</p>
+              <p>En empresas con muchos ordenadores, gestionar usuarios uno por uno sería imposible. Para eso existen los <strong>dominios</strong>: Windows centraliza usuarios y políticas con <strong>Active Directory</strong> (que se instala desde <em>Agregar roles y características</em> en el Administrador del servidor). Ubuntu puede actuar como controlador de dominio usando <strong>Samba</strong>, o unirse a un dominio Active Directory existente usando <strong>realmd</strong> (y listar los usuarios del dominio con <code>wbinfo -u</code>).</p>
+            `,
+            analogy: "Active Directory es como el departamento de Recursos Humanos central: si das de alta a un empleado nuevo allí, automáticamente puede iniciar sesión en cualquier ordenador de la empresa con su misma contraseña.",
+            svg: "firewallDiagram",
+            caption: "Funcionamiento de un cortafuegos filtrando puertos permitidos (SSH, HTTPS) y bloqueando el resto.",
+            qIds: ["t6_q10", "t6_q11", "t6_q12", "t6_q13", "t6_q14"]
+          }
+        ]
+      },
+      {
+        id: "t7",
+        shortNum: "Tema 7",
+        title: "Aplicaciones Informáticas de Propósito General",
+        subtitle: "Tipos de software, suites ofimáticas, colaboración en la nube, herramientas de seguridad, transferencia segura de archivos, recuperación de datos y mantenimiento.",
+        sections: [
+          {
+            title: "7.1. Software, Ofimática, Trabajo Colaborativo y Seguridad",
+            body: `
+              <p>El <strong>software</strong> es el conjunto intangible de instrucciones y datos que da funcionalidad al hardware. Se clasifica en tres grandes grupos: <strong>Software de sistema</strong> (sistemas operativos y controladores), <strong>Software de aplicación</strong> (programas para el usuario, como Word o navegadores) y <strong>Software de desarrollo</strong> (herramientas para crear otros programas).</p>
+              <p>En el día a día de oficina usamos procesadores de texto (<em>Google Docs</em>, Word), hojas de cálculo con funciones matemáticas y tablas dinámicas (Excel, Calc), presentaciones (<em>Google Slides</em>, PowerPoint) y bases de datos (<em>Microsoft Access</em>). Para trabajar en equipo a distancia usamos gestores de proyectos (<strong>Asana</strong>, Trello), comunicación (Slack, Teams) y almacenamiento en la nube (Google Drive, OneDrive), que ofrecen <strong>colaboración en tiempo real, control de versiones y permisos configurables</strong>.</p>
+              <p>En seguridad del equipo destacan los <strong>antivirus</strong> (Norton, Bitdefender), <strong>firewalls</strong> (Windows Defender Firewall, pfSense) y <strong>administradores de contraseñas</strong> (KeePass, 1Password), que guardan tus claves cifradas y generan contraseñas fuertes.</p>
+            `,
+            analogy: "Un administrador de contraseñas es como una caja fuerte digital: solo tienes que recordar una llave maestra para guardar cientos de contraseñas únicas e imposibles de adivinar.",
+            qIds: ["t7_q1", "t7_q2", "t7_q3", "t7_q4", "t7_q5", "t7_q6", "t7_q7", "t7_q8"]
+          },
+          {
+            title: "7.2. Transferencia de Ficheros, Recuperación de Datos y Mantenimiento",
+            body: `
+              <p>Para mover archivos entre equipos existen protocolos como <strong>FTP</strong> (sin cifrar) y <strong>SFTP</strong>, que opera sobre <strong>SSH y cifra los datos en tránsito</strong>. Además, para asegurar que un archivo no se ha corrompido o manipulado al enviarse se usan <strong>algoritmos de hash</strong> (sumas de verificación). Si quieres pasar archivos rápido entre dispositivos cercanos sin Internet, existen apps por Wi-Fi Direct como <strong>SHAREit</strong>.</p>
+              <p>¿Sabías que cuando borras un archivo y vacías la papelera no desaparece al instante? El sistema solo marca ese espacio como "disponible para sobrescribir". Las apps de <strong>recuperación de datos</strong> (como <strong>Recuva</strong>, <strong>Disk Drill</strong> con su función <em>Recovery Vault</em>, o <strong>R-Studio</strong> capaz de recuperar configuraciones <strong>RAID</strong>) ofrecen <strong>escaneo rápido y profundo</strong> para rescatar archivos en sistemas como NTFS, FAT32, exFAT, HFS+ o EXT3/EXT4 (ZFS no aparece en el temario).</p>
+              <p>Por último, las apps de <strong>mantenimiento</strong> optimizan el rendimiento: <strong>CCleaner</strong> limpia archivos temporales y cachés, mientras que <strong>Defraggler</strong> desfragmenta discos duros HDD y optimiza discos SSD mediante la técnica <strong>TRIM</strong>.</p>
+            `,
+            analogy: "Borrar un archivo del disco duro es como arrancar una página del índice de un libro: el capítulo sigue escrito dentro hasta que alguien escriba una historia nueva encima.",
+            svg: "sftpVsFtp",
+            caption: "Diferencia de seguridad entre transferir archivos por FTP (texto plano) y SFTP (cifrado sobre SSH).",
+            qIds: ["t7_q9", "t7_q10", "t7_q11", "t7_q12", "t7_q13", "t7_q14", "t7_q15"]
+          }
+        ]
+      },
+      {
+        id: "t8",
+        shortNum: "Tema 8",
+        title: "Próximos Pasos y Análisis Forense con Autopsy",
+        subtitle: "Certificaciones profesionales, automatización avanzada y taller práctico de investigación forense digital paso a paso.",
+        sections: [
+          {
+            title: "8.1. Certificaciones IT, Especialización y Taller Forense con Autopsy",
+            body: `
+              <p>Con la base de este módulo puedes dar el salto a certificaciones internacionales muy valoradas, como <strong>CompTIA A+</strong> (centrada específicamente en fundamentos de hardware y software), CompTIA Network+ (redes), CompTIA Security+ o certificaciones de nube (AWS, Azure). Si te interesa la administración avanzada de servidores, el siguiente paso es dominar herramientas de automatización como <strong>Ansible, Puppet y Chef</strong>.</p>
+              <p>El libro cierra con un taller práctico de <strong>Autopsy</strong>, una potente herramienta gráfica de <strong>análisis forense digital</strong>. Para instalarla en Windows 10 o superior necesitas al menos <strong>500 MB de espacio libre en disco</strong> y permisos de administrador. Si en lugar de analizar una carpeta directa quieres trabajar sobre una copia exacta (imagen forense), puedes crearla previamente con <strong>FTK Imager</strong> o el comando <strong><code>dd</code></strong>.</p>
+              <p>En Autopsy creas un caso nuevo, añades la carpeta o imagen como fuente de datos, activas módulos (recuperación de eliminados, metadatos EXIF de fotos, búsqueda de palabras clave) y, al terminar la investigación, generas reportes documentados en formatos como <strong>HTML y TXT</strong>.</p>
+            `,
+            analogy: "Autopsy es el laboratorio de criminalística digital: en lugar de huellas en una habitación, busca archivos borrados, fechas de acceso y metadatos ocultos en fotos sin alterar la escena original.",
+            svg: "autopsyFlow",
+            caption: "Flujo de trabajo del taller práctico de análisis forense digital con Autopsy.",
+            qIds: ["t8_q1", "t8_q2", "t8_q3", "t8_q4", "t8_q5"]
+          }
+        ]
+      }
+    ];
+
+    /* BANCO COMPLETO DE 136 PREGUNTAS (DEDUPLICADAS Y VALIDADAS) */
+    const QUESTIONS = [
+      // ==================== TEMA 1 (24 preguntas) ====================
+      { id:"t1_q1", topic:"t1", src:"PAC", q:"¿Qué es un sistema informático?", opts:["Un sistema que almacena y procesa información interrelacionando el hardware y el software.","Un sistema que procesa información interrelacionando solo los diferentes hardware del equipo.","Un sistema que almacena información únicamente de los programas instalados.","Ninguna respuesta es correcta."], ans:0, exp:"Un sistema informático combina la parte física (hardware) y la parte lógica (software) para almacenar y procesar información." },
+      { id:"t1_q2", topic:"t1", src:"PAC", q:"Los sistemas informáticos están compuestos por elementos físicos y elementos lógicos. ¿Cómo se denominan los elementos lógicos?", opts:["Hardware","Software","Firmware físico","Periféricos"], ans:1, exp:"Los elementos físicos son el hardware y los elementos lógicos e intangibles son el software." },
+      { id:"t1_q3", topic:"t1", src:"Daypo", q:"¿Cuál es una de las principales limitaciones de la arquitectura Von Neumann?", opts:["Complejidad extrema del hardware.","Incompatibilidad con dispositivos de entrada o salida.","Cuello de botella en el bus de comunicación por compartir el mismo bus para datos e instrucciones.","Imposibilidad de almacenar instrucciones en memoria."], ans:2, exp:"Al compartir un único bus entre CPU y memoria para datos e instrucciones, se produce el cuello de botella de Von Neumann." },
+      { id:"t1_q4", topic:"t1", src:"PAC", q:"¿Qué componente de la CPU interpreta las instrucciones y envía señales para coordinar las operaciones del sistema?", opts:["Unidad aritmético-lógica (ALU)","Unidad de control (UC)","Memoria caché","Chipset"], ans:1, exp:"La Unidad de Control (UC) interpreta las instrucciones del programa y coordina al resto de componentes." },
+      { id:"t1_q5", topic:"t1", src:"PAC", q:"¿Qué componente de la CPU realiza operaciones matemáticas (suma, resta) y lógicas (AND, OR)?", opts:["Unidad de control (UC)","Unidad aritmético-lógica (ALU)","Contador de programa","Bus de direcciones"], ans:1, exp:"La ALU (Unidad Aritmético-Lógica) es el circuito encargado de los cálculos matemáticos y operaciones lógicas." },
+      { id:"t1_q6", topic:"t1", src:"IA", q:"¿Qué componente de la CPU registra la dirección de memoria de la próxima instrucción a ejecutar?", opts:["Registro de interrupciones","Contador de programa","Chipset","Bus de control"], ans:1, exp:"El contador de programa guarda la dirección de la siguiente instrucción para mantener el orden de ejecución." },
+      { id:"t1_q7", topic:"t1", src:"IA", q:"¿Cuál es la secuencia correcta de las 4 fases del ciclo básico de Von Neumann?", opts:["Decodificación, búsqueda, almacenamiento y ejecución.","Búsqueda (fetch), decodificación (decode), ejecución (execute) y almacenamiento (store).","Ejecución, búsqueda, decodificación y borrado.","Entrada, cálculo, salida y reinicio."], ans:1, exp:"Cada instrucción pasa por: Buscar (fetch) → Decodificar (decode) → Ejecutar (execute) → Almacenar (store)." },
+      { id:"t1_q8", topic:"t1", src:"PAC", q:"¿Cuál de los siguientes dispositivos de memoria es volátil (se borra al apagar el equipo)?", opts:["RAM","SSD","HDD","Pendrive USB"], ans:0, exp:"La memoria RAM almacena datos de forma temporal y pierde su contenido cuando se apaga el ordenador." },
+      { id:"t1_q9", topic:"t1", src:"IA", q:"¿Qué variante de memoria no volátil es borrable mediante luz ultravioleta y cuál es su evolución usada en BIOS/UEFI modernas?", opts:["PROM; su evolución es SRAM.","EEPROM; su evolución es DRAM.","EPROM; su evolución es la memoria Flash.","RAM; su evolución es NVMe."], ans:2, exp:"La EPROM se borra con luz ultravioleta, y la memoria Flash (evolución de EEPROM) se usa en BIOS/UEFI modernas." },
+      { id:"t1_q10", topic:"t1", src:"Daypo", q:"¿Cuál de las siguientes afirmaciones sobre las unidades de almacenamiento es correcta?", opts:["Los HDD son más rápidos que los SSD.","Los SSD se utilizan únicamente para copias de seguridad.","Los SSD no tienen partes móviles y ofrecen mayor velocidad que los HDD.","Los HDD utilizan memoria Flash."], ans:2, exp:"Los SSD funcionan con chips electrónicos sin partes mecánicas móviles, lo que los hace mucho más rápidos que los HDD." },
+      { id:"t1_q11", topic:"t1", src:"IA", q:"¿Qué artículo de la Constitución española encomienda a los poderes públicos garantizar la seguridad e higiene en el trabajo?", opts:["Artículo 4.2","Artículo 31.1","Artículo 40.2","Artículo 155"], ans:2, exp:"La Ley 31/1995 de Prevención de Riesgos Laborales se fundamenta, entre otros, en el artículo 40.2 de la Constitución española." },
+      { id:"t1_q12", topic:"t1", src:"Daypo", q:"¿Qué medida ayuda a reducir la fatiga visual durante el trabajo prolongado con pantallas?", opts:["Utilizar únicamente luz natural intensa directa.","Colocar el monitor muy cerca de los ojos.","Aumentar el brillo de la pantalla al máximo.","Realizar pausas activas y mantener la pantalla a la altura de los ojos."], ans:3, exp:"Hacer pausas breves cada 60-90 minutos y alinear el borde superior del monitor a la altura de los ojos protege la vista." },
+      { id:"t1_q13", topic:"t1", src:"Daypo", q:"¿Cuál de los siguientes elementos pertenece a la ergonomía laboral?", opts:["Uso de VLANs.","Posición de muñecas y espalda.","Configuración DHCP.","Segmentación de memoria."], ans:1, exp:"La ergonomía busca posturas cómodas y naturales para espalda, piernas, brazos y muñecas." },
+      { id:"t1_q14", topic:"t1", src:"IA", q:"En prevención de riesgos laborales, ¿cómo debe utilizarse el reposamuñecas?", opts:["Apoyando las muñecas con fuerza de forma continua al teclear.","Elevando los codos por encima del teclado.","Solo durante las pausas, evitando bordes duros al escribir.","Como soporte lumbar en la silla."], ans:2, exp:"Las muñecas deben mantenerse rectas al teclear; el reposamuñecas se recomienda solo para descansar en las pausas." },
+      { id:"t1_q15", topic:"t1", src:"Daypo", q:"¿Qué dispositivo de red opera principalmente conectando diferentes redes (por ejemplo, una LAN y una WAN)?", opts:["Switch","Access Point","Router","Tarjeta de red (NIC)"], ans:2, exp:"El router dirige el tráfico entre redes distintas (como tu red local LAN e Internet WAN)." },
+      { id:"t1_q16", topic:"t1", src:"PAC", q:"¿Qué topología de red conecta todos los dispositivos a un nodo central como un switch?", opts:["Bus","Anillo","Estrella","Malla"], ans:2, exp:"En la topología en estrella todos los equipos se conectan a un nodo central (switch), siendo la más común en LAN." },
+      { id:"t1_q17", topic:"t1", src:"PAC", svg:"meshQuiz", q:"¿A qué topología hace referencia la imagen donde los nodos tienen múltiples enlaces entre sí para alta redundancia?", opts:["Topología en estrella","Topología en malla","Topología en bus","Topología en anillo"], ans:1, exp:"La topología en malla interconecta los dispositivos entre sí ofreciendo alta redundancia y fiabilidad." },
+      { id:"t1_q18", topic:"t1", src:"IA", q:"¿Qué topología de red combina estrella y bus para permitir la expansión jerárquica en redes grandes?", opts:["Malla","Doble anillo","Árbol","Totalmente conexa"], ans:2, exp:"La topología en árbol combina estrella y bus permitiendo crecer de forma jerárquica." },
+      { id:"t1_q19", topic:"t1", src:"PAC", svg:"rj45Quiz", q:"¿Qué conector se asocia típicamente con cables de par trenzado Ethernet (8 pines)?", opts:["BNC","RJ45","SC","LC"], ans:1, exp:"El conector RJ45 de 8 pines es el estándar para cables de par trenzado en redes Ethernet." },
+      { id:"t1_q20", topic:"t1", src:"PAC", q:"¿Qué tipo de cable necesitarías para conectar un ordenador a un switch a través del puerto RJ45?", opts:["Fibra óptica","Par trenzado (UTP/STP)","Coaxial","Cable telefónico RJ11"], ans:1, exp:"Los puertos RJ45 de redes Ethernet utilizan cableado de par trenzado (UTP o STP)." },
+      { id:"t1_q21", topic:"t1", src:"Daypo", q:"¿Qué conectores se utilizan con cables coaxiales?", opts:["RJ45","SC y LC","BNC","HDMI"], ans:2, exp:"Los conectores BNC son metálicos y cilíndricos, utilizados en cables coaxiales." },
+      { id:"t1_q22", topic:"t1", src:"PAC", q:"¿Qué tipo de red se establece entre un reloj inteligente y un teléfono móvil (alcance personal)?", opts:["MAN","WAN","LAN","PAN"], ans:3, exp:"Las redes PAN (Personal Area Network) conectan dispositivos personales cercanos, normalmente por Bluetooth o USB." },
+      { id:"t1_q23", topic:"t1", src:"PAC", q:"¿Cuál es el orden correcto de mayor a menor extensión geográfica en los tipos de redes?", opts:["PAN > LAN > MAN > WAN","WAN > MAN > LAN/WLAN > PAN","LAN > WAN > MAN > PAN","MAN > WAN > PAN > LAN"], ans:1, exp:"De mayor a menor alcance: WAN (global) > MAN (ciudad) > LAN/WLAN (edificio/casa) > PAN (personal)." },
+      { id:"t1_q24", topic:"t1", src:"Daypo", svg:"mapsPhysicalLogical", q:"¿Cuál de las siguientes afirmaciones describe mejor un mapa lógico de red?", opts:["Es un plano arquitectónico de las instalaciones.","Indica la disposición física de racks y canaletas.","Muestra la ubicación física de routers y switches.","Representa la configuración lógica de la red: direcciones IP, subredes, rutas y flujo de datos."], ans:3, exp:"El mapa lógico muestra cómo se comunican los equipos (IPs, subredes, VLANs y protocolos), no dónde están los cables físicos." },
+
+      // ==================== TEMA 2 (20 preguntas) ====================
+      { id:"t2_q1", topic:"t2", src:"PAC", q:"¿Cuál es la principal función de un sistema operativo?", opts:["Ejecutar únicamente programas de usuario.","Actuar como intermediario entre el hardware y el software.","Diseñar aplicaciones web.","Controlar únicamente la pantalla."], ans:1, exp:"El sistema operativo gestiona los recursos del hardware y sirve de puente para que funcionen las aplicaciones." },
+      { id:"t2_q2", topic:"t2", src:"PAC", q:"¿Qué función del sistema operativo decide el orden y cuánto tiempo de CPU recibe cada proceso?", opts:["Planificación de procesos","Interfaz gráfica","Gestión de dispositivos","Control de acceso"], ans:0, exp:"La planificación de procesos reparte el tiempo de CPU entre los programas activos para optimizar el rendimiento." },
+      { id:"t2_q3", topic:"t2", src:"Daypo", q:"¿Qué función del sistema operativo coordina las interacciones entre procesos para que trabajen en conjunto sin conflictos?", opts:["Gestión de procesos","Gestión de dispositivos","Gestión de almacenamiento","Gestión de memoria"], ans:0, exp:"Dentro de la gestión de procesos está la sincronización e intercomunicación para evitar bloqueos y conflictos." },
+      { id:"t2_q4", topic:"t2", src:"Daypo", q:"¿Cuál de las siguientes técnicas permite simular más memoria de la físicamente instalada?", opts:["RAID","NAT","Memoria virtual","Caché L1"], ans:2, exp:"La memoria virtual extiende la RAM física usando espacio del disco mediante técnicas como paginación y segmentación." },
+      { id:"t2_q5", topic:"t2", src:"Daypo", q:"¿Qué técnica divide la memoria en bloques llamados páginas?", opts:["Segmentación","Paginación","Fragmentación","Compactación"], ans:1, exp:"La paginación divide la memoria en bloques de tamaño fijo llamados páginas." },
+      { id:"t2_q6", topic:"t2", src:"Daypo", q:"¿Cuál es una función principal del sistema de archivos?", opts:["Gestionar sockets de red.","Coordinar procesos en la CPU.","Organizar datos, archivos y carpetas.","Controlar la ALU."], ans:2, exp:"El sistema de archivos estructura cómo se guardan, organizan y recuperan los archivos y carpetas en el disco." },
+      { id:"t2_q7", topic:"t2", src:"PAC", q:"¿Qué tipo de interfaz interactúa con el sistema mediante comandos escritos en texto?", opts:["GUI","CLI (Interfaz de línea de comandos)","API","BIOS"], ans:1, exp:"La CLI (Command Line Interface) permite controlar el sistema escribiendo comandos en una terminal." },
+      { id:"t2_q8", topic:"t2", src:"PAC", q:"¿Cuál fue uno de los primeros sistemas operativos para ordenadores personales (1981)?", opts:["iOS","MS-DOS","Android","Windows 10"], ans:1, exp:"MS-DOS (1981) se convirtió en el estándar de línea de comandos para los primeros ordenadores personales." },
+      { id:"t2_q9", topic:"t2", src:"Daypo", q:"¿Cuál fue un hito en la década de 1990 en la historia de los sistemas operativos?", opts:["El desarrollo de UNIX.","El primer sistema de tiempo compartido.","El nacimiento de Android.","La aparición de Windows 3.0 y Linux."], ans:3, exp:"En los años 90 destacaron Windows 3.0 (1990), Windows 95 y el nacimiento del kernel Linux (1991)." },
+      { id:"t2_q10", topic:"t2", src:"Daypo", q:"¿Quién desarrolló el kernel de Linux en 1991?", opts:["Bill Gates","Steve Jobs","Richard Stallman","Linus Torvalds"], ans:3, exp:"Linus Torvalds creó el kernel de Linux en 1991 como sistema de código abierto basado en Unix." },
+      { id:"t2_q11", topic:"t2", src:"Daypo", q:"¿Cuál es la diferencia clave entre sistemas operativos de código abierto y de código cerrado?", opts:["El código cerrado es siempre gratuito.","El código abierto permite examinar, modificar y distribuir libremente el software.","Los de código abierto no tienen interfaz gráfica.","Los de código cerrado solo funcionan en servidores."], ans:1, exp:"En el código abierto el código fuente es accesible para estudiarlo, mejorarlo y distribuirlo." },
+      { id:"t2_q12", topic:"t2", src:"PAC", q:"¿Qué permite la virtualización de servidores?", opts:["Instalar múltiples tarjetas gráficas.","Ejecutar múltiples sistemas operativos en un solo servidor físico mediante máquinas virtuales.","Crear redes Wi-Fi más rápidas.","Aumentar la velocidad del disco HDD."], ans:1, exp:"Permite dividir los recursos de un servidor físico para ejecutar varias máquinas virtuales independientes a la vez." },
+      { id:"t2_q13", topic:"t2", src:"Daypo", q:"¿Cómo se llama el software encargado de crear y gestionar máquinas virtuales?", opts:["BIOS","Kernel","Hipervisor (VMM)","Compilador"], ans:2, exp:"El hipervisor o VMM (Virtual Machine Monitor) crea la capa de abstracción para ejecutar máquinas virtuales." },
+      { id:"t2_q14", topic:"t2", src:"PAC", q:"¿Qué caracteriza a un hipervisor de tipo 1 (bare metal) como VMware ESXi?", opts:["Se ejecuta sobre otro sistema operativo anfitrión.","Necesita máquinas virtuales previas.","Requiere interfaz gráfica obligatoria.","Se ejecuta directamente sobre el hardware."], ans:3, exp:"Los hipervisores Tipo 1 (ESXi, Hyper-V) se instalan directamente sobre el hardware físico sin SO intermedio." },
+      { id:"t2_q15", topic:"t2", src:"IA", q:"¿Qué herramienta se menciona para orquestar y administrar entornos virtualizados de forma centralizada?", opts:["Rufus","GRUB","VMware vCenter","Brasero"], ans:2, exp:"VMware vCenter (y Microsoft System Center) son administradores de virtualización centralizados." },
+      { id:"t2_q16", topic:"t2", src:"PAC", q:"¿Qué sucede si un sistema operativo no se actualiza?", opts:["Mejora su estabilidad.","Puede quedar vulnerable a ataques, malware y perder soporte técnico.","Funciona más rápido.","Se vuelve inmune al ransomware."], ans:1, exp:"Sin actualizaciones, las vulnerabilidades conocidas quedan abiertas a ataques y se pierde compatibilidad y soporte." },
+      { id:"t2_q17", topic:"t2", src:"Daypo", q:"¿Qué etapa del ciclo de vida de un sistema operativo recibe principalmente actualizaciones de seguridad, pero no nuevas funciones?", opts:["Soporte activo","Fin de vida (EOL)","Lanzamiento inicial","Soporte extendido"], ans:3, exp:"En el soporte extendido solo se corrigen fallos críticos y se envían parches de seguridad, sin funciones nuevas." },
+      { id:"t2_q18", topic:"t2", src:"PAC", q:"¿Qué significa la sigla LTS y qué caracteriza a estas versiones?", opts:["Local Transfer Service: copias rápidas.","Long Term Support: soporte prolongado (5 a 10 años) y alta estabilidad.","Live Test System: versiones beta experimentales.","Linux Terminal System: solo modo texto."], ans:1, exp:"LTS (Long Term Support) garantiza actualizaciones de seguridad durante años priorizando la estabilidad." },
+      { id:"t2_q19", topic:"t2", src:"IA", q:"En la guía de instalación de Kali Linux, ¿qué cargador de arranque se instala en el disco y dónde se revisan los logs de instalación?", opts:["NTLDR y /etc/netplan","GRUB y /var/log/installer","UEFI Shell y /var/log/auth.log","systemd-boot y C:\\Windows\\Logs"], ans:1, exp:"Durante la instalación se instala GRUB y cualquier error de instalación se consulta en /var/log/installer." },
+      { id:"t2_q20", topic:"t2", src:"PAC", q:"En la documentación de incidencias, ¿para qué sirve el paso 'Prevención futura' y cuál es la última etapa?", opts:["Para reiniciar el equipo; la última etapa es Cierre.","Para analizar causas raíz y evitar repeticiones; la última etapa es Documentación de seguimiento.","Para cambiar el hardware; la última etapa es Diagnóstico inicial.","Para borrar logs; la última etapa es Resolución."], ans:1, exp:"Prevención futura busca la causa raíz para evitar que se repita, y el proceso termina con Documentación de seguimiento." },
+
+      // ==================== TEMA 3 (20 preguntas) ====================
+      { id:"t3_q1", topic:"t3", src:"PAC", q:"¿Cuál es una ventaja principal de gestionar sistemas mediante línea de comandos frente a entornos gráficos?", opts:["Permite automatizar tareas repetitivas y ofrece mayor flexibilidad avanzada.","Requiere menos conocimientos técnicos.","Solo funciona en Windows.","Ofrece una interfaz más visual."], ans:0, exp:"La CLI permite crear scripts para automatizar tareas y da control detallado, mientras que la GUI es menos flexible." },
+      { id:"t3_q2", topic:"t3", src:"Daypo", q:"¿Qué comando de PowerShell lista archivos y carpetas en un directorio?", opts:["Show-Items","Get-ChildItem","dirlist","List-Files"], ans:1, exp:"Get-ChildItem es el cmdlet nativo de PowerShell para listar el contenido de un directorio." },
+      { id:"t3_q3", topic:"t3", src:"Daypo", q:"¿Cuál es el comando correcto para cambiar de directorio en PowerShell?", opts:["Change-Dir","Move-Path","Go-To","Set-Location"], ans:3, exp:"Set-Location (también accesible mediante el alias cd) cambia el directorio actual en PowerShell." },
+      { id:"t3_q4", topic:"t3", src:"PAC", q:"¿Qué comando en PowerShell permite listar los procesos activos y cuál los finaliza?", opts:["List-Process y Kill-Process","Get-Process y Stop-Process","Show-Task y End-Task","Run-Process y Close-Process"], ans:1, exp:"Get-Process muestra los procesos en ejecución y Stop-Process finaliza el proceso indicado." },
+      { id:"t3_q5", topic:"t3", src:"PAC", q:"¿Qué comando en PowerShell permite crear un nuevo usuario local?", opts:["Create-User","New-LocalUser","Add-User","Set-User"], ans:1, exp:"New-LocalUser crea una nueva cuenta de usuario local en Windows mediante PowerShell." },
+      { id:"t3_q6", topic:"t3", src:"IA", q:"En PowerShell, ¿qué cmdlet se utiliza para limpiar registros de eventos como Application y System?", opts:["Remove-EventLog","Clear-EventLog","Reset-EventLog","Flush-SystemLog"], ans:1, exp:"Clear-EventLog -LogName Application, System vacía los registros de eventos especificados." },
+      { id:"t3_q7", topic:"t3", src:"PAC", q:"¿Cuál es la extensión de los scripts en PowerShell y cuál en Bash?", opts:[".bat en PowerShell y .exe en Bash",".ps1 en PowerShell y .sh en Bash",".psh en PowerShell y .bash en Bash",".cmd en PowerShell y .txt en Bash"], ans:1, exp:"Los scripts de PowerShell terminan en .ps1 y los de Bash en .sh." },
+      { id:"t3_q8", topic:"t3", src:"PAC", q:"¿Qué comando de Bash permite cambiar de directorio?", opts:["cd","mv","pwd","ls"], ans:0, exp:"cd (change directory) cambia el directorio de trabajo actual en Bash." },
+      { id:"t3_q9", topic:"t3", src:"PAC", q:"¿Qué atajo de teclado abre directamente la Configuración (Settings) en Windows?", opts:["Ctrl + Alt + Supr","Alt + Tab","Win + I","Ctrl + Shift + Esc"], ans:2, exp:"La combinación Win + I abre directamente la ventana de Configuración de Windows." },
+      { id:"t3_q10", topic:"t3", src:"Daypo", q:"¿Qué herramienta gráfica de Windows permite gestionar dispositivos de hardware, impresoras y firewall desde el menú clásico?", opts:["Panel de control","Explorador de archivos","Configuración de pantalla","Bloc de notas"], ans:0, exp:"El Panel de control agrupa opciones de hardware, dispositivos, redes y Firewall de Windows Defender." },
+      { id:"t3_q11", topic:"t3", src:"PAC", q:"¿Qué herramienta gráfica en Windows y Ubuntu permite supervisar CPU, memoria y disco en tiempo real?", opts:["Regedit y Nautilus","Administrador de tareas (Windows) y Monitor del sistema (Ubuntu)","Panel de control y Terminal","Visor de eventos y Discos"], ans:1, exp:"El Administrador de tareas en Windows y el Monitor del sistema en Ubuntu supervisan recursos y procesos." },
+      { id:"t3_q12", topic:"t3", src:"PAC", q:"¿Cuál es el objetivo principal de las copias de seguridad y por qué deben guardarse en otra ubicación?", opts:["Acelerar el PC y ahorrar energía.","Proteger datos frente a pérdidas/daños y protegerse frente a desastres físicos en el sitio original.","Liberar espacio en disco y desinstalar apps.","Aumentar la velocidad de Internet."], ans:1, exp:"Las copias permiten recuperar datos ante fallos o ataques, y guardarlas fuera protege contra incendios o robos locales." },
+      { id:"t3_q13", topic:"t3", src:"Daypo", q:"¿Qué herramienta integrada en Windows 10 realiza copias automáticas de archivos personales?", opts:["Historial de archivos","Administrador de discos","Administrador de tareas","Monitor de rendimiento"], ans:0, exp:"Historial de archivos respalda automáticamente versiones de tus carpetas personales en una unidad externa o de red." },
+      { id:"t3_q14", topic:"t3", src:"IA", q:"¿Qué herramienta Linux de terminal se usa frecuentemente para copias de seguridad locales y cuál para múltiples servicios en la nube?", opts:["tar y wget","rsync (respaldos/sincronización) y rclone (servicios en la nube)","chmod y chown","cron y fstab"], ans:1, exp:"rsync sincroniza copias locales/remotas y rclone permite sincronizar carpetas con Google Drive, Dropbox, etc." },
+      { id:"t3_q15", topic:"t3", src:"Daypo", q:"¿Qué comando en Ubuntu muestra información de discos y particiones desde la terminal?", opts:["mount","cron","lsblk","chmod"], ans:2, exp:"lsblk (list block devices) muestra claramente todos los discos y sus particiones." },
+      { id:"t3_q16", topic:"t3", src:"Daypo", q:"¿Qué utilidad gráfica de Ubuntu y qué herramienta de terminal gestionan particiones en discos grandes?", opts:["Nautilus y ps","Discos (gráfica) y parted (discos grandes)","Monitor del sistema y cron","Deja Dup y top"], ans:1, exp:"La utilidad gráfica 'Discos' gestiona particiones visualmente, y 'parted' es ideal en terminal para discos grandes." },
+      { id:"t3_q17", topic:"t3", src:"IA", q:"¿En qué archivo de Ubuntu se agrega una entrada para montar una partición automáticamente al inicio?", opts:["/etc/netplan/01-netcfg.yaml","/etc/crontab","/etc/fstab","/var/log/syslog"], ans:2, exp:"El archivo /etc/fstab define qué particiones se montan automáticamente al arrancar el sistema." },
+      { id:"t3_q18", topic:"t3", src:"IA", q:"En Windows, ¿qué comando de diskpart elimina todas las particiones de un disco y qué consola abre el Administrador de discos?", opts:["delete y services.msc","clean y diskmgmt.msc","format y taskschd.msc","remove y perfmon"], ans:1, exp:"En diskpart, 'clean' limpia todas las particiones; 'diskmgmt.msc' abre el Administrador de discos gráfico." },
+      { id:"t3_q19", topic:"t3", src:"Daypo", q:"¿Qué herramienta de Windows programa tareas automáticas y cuál es su equivalente para tareas periódicas en Ubuntu?", opts:["services.msc y systemctl","Programador de tareas (taskschd.msc) y cron","Administrador de tareas y top","Regedit y nano"], ans:1, exp:"Windows usa el Programador de tareas (taskschd.msc) y Ubuntu utiliza Cron (crontab -e) para tareas recurrentes." },
+      { id:"t3_q20", topic:"t3", src:"IA", q:"En Ubuntu, ¿qué herramienta programa tareas únicas a una hora específica y qué servicio requiere habilitar?", opts:["cron y crond","at y atd","rsync y sshd","parted y fstab"], ans:1, exp:"El comando 'at' programa tareas que se ejecutan una sola vez y requiere que el servicio 'atd' esté activo." },
+
+      // ==================== TEMA 4 (20 preguntas) ====================
+      { id:"t4_q1", topic:"t4", src:"PAC", q:"¿Dónde se puede crear un nuevo usuario en Windows 10?", opts:["Panel de control > Sistema > Hardware","Configuración > Cuentas > Familia y otras personas","Administrador de tareas > Usuarios","Panel de control > Dispositivos"], ans:1, exp:"En Windows 10 las cuentas se añaden desde Configuración > Cuentas > Familia y otras personas." },
+      { id:"t4_q2", topic:"t4", src:"PAC", q:"¿Qué grupo de Windows 10 tiene control total y qué cuenta ofrece acceso temporal muy limitado?", opts:["Usuarios y Visitante","Administradores e Invitados","Lectores y Estándar","Operadores y Local"], ans:1, exp:"Administradores tienen control total del sistema; Invitados tienen un acceso temporal muy restringido." },
+      { id:"t4_q3", topic:"t4", src:"PAC", q:"¿Qué comandos en Ubuntu crean un nuevo usuario, crean un grupo y añaden un usuario a un grupo?", opts:["newuser, mkgroup y addgroup","sudo adduser, sudo groupadd y sudo usermod -aG grupo usuario","createuser, mdgroup y chown","usercreate, groupnew y chmod"], ans:1, exp:"En Ubuntu se usa adduser para crear usuarios, groupadd para grupos y usermod -aG para añadir usuarios a un grupo." },
+      { id:"t4_q4", topic:"t4", src:"IA", q:"En Ubuntu, ¿qué grupo otorga privilegios administrativos y cuál permite acceder a los logs del sistema?", opts:["root y users","sudo (administrativos) y adm (acceso a logs)","wheel y dialout","admin y syslog"], ans:1, exp:"El grupo sudo permite ejecutar comandos como root y el grupo adm da acceso a los archivos de registro del sistema." },
+      { id:"t4_q5", topic:"t4", src:"Daypo", q:"En Linux, ¿a qué tres niveles se asignan los permisos y qué significa el permiso X?", opts:["Solo propietario; X borra archivos.","Propietario, grupo y otros; X permite ejecutar un archivo o acceder a un directorio.","Usuario y dominio; X cifra carpetas.","Administrador y guest; X comprime archivos."], ans:1, exp:"Linux usa Propietario, Grupo y Otros; la X (ejecución) permite ejecutar programas/scripts o entrar en directorios." },
+      { id:"t4_q6", topic:"t4", src:"PAC", q:"¿Qué comandos en Ubuntu muestran permisos, cambian permisos y cambian el propietario de un archivo?", opts:["cat, passwd y grpmod","ls -l (ver), chmod (permisos) y chown (propietario)","showperm, setperm y usermod","dir, icacls y takeown"], ans:1, exp:"ls -l lista los permisos, chmod los modifica y chown cambia el propietario y/o grupo." },
+      { id:"t4_q7", topic:"t4", src:"PAC", q:"En Windows 10, ¿qué permiso permite realizar cualquier acción sobre un archivo o carpeta (incluido cambiar permisos)?", opts:["Modificar","Lectura y ejecución","Control total","Escritura"], ans:2, exp:"Control total autoriza cualquier operación, incluyendo modificar permisos y tomar posesión." },
+      { id:"t4_q8", topic:"t4", src:"PAC", q:"¿Qué herramienta integrada en Windows ofrece protección en tiempo real contra malware y cuál cifra discos completos?", opts:["AppArmor y LUKS","Windows Defender y BitLocker","OneDrive y Firewall","UFW y ClamAV"], ans:1, exp:"Windows Defender protege en tiempo real contra amenazas y BitLocker cifra discos completos." },
+      { id:"t4_q9", topic:"t4", src:"Daypo", q:"¿Qué comando actualiza la lista de paquetes y mejora el sistema en Ubuntu?", opts:["sudo update","sudo apt install","sudo apt update && sudo apt upgrade","upgrade -all"], ans:2, exp:"apt update refresca el catálogo de paquetes y apt upgrade instala las actualizaciones disponibles." },
+      { id:"t4_q10", topic:"t4", src:"IA", q:"¿Qué herramienta en Ubuntu permite cifrar carpetas específicas mediante interfaz gráfica?", opts:["BitLocker","Gnome EncFS Manager","logrotate","Visor de eventos"], ans:1, exp:"Gnome EncFS Manager permite crear y gestionar carpetas cifradas gráficamente en Ubuntu." },
+      { id:"t4_q11", topic:"t4", src:"Daypo", q:"¿Qué caracteriza a un servicio frente a un proceso normal?", opts:["Usa siempre más memoria RAM.","Requiere interacción constante del usuario.","Funciona normalmente en segundo plano desde el arranque sin interacción directa.","Solo existe en Linux."], ans:2, exp:"Los servicios se ejecutan en segundo plano automáticamente para dar soporte al sistema (red, impresión, etc.)." },
+      { id:"t4_q12", topic:"t4", src:"PAC", q:"¿Cómo se accede a la Consola de Servicios en Windows y qué tipo de inicio hace que arranque con el sistema?", opts:["control.exe y Manual","services.msc y Automático","perfmon y Programado","diskmgmt.msc y Retardado"], ans:1, exp:"services.msc abre la Consola de Servicios; el tipo 'Automático' inicia el servicio al arrancar Windows." },
+      { id:"t4_q13", topic:"t4", src:"Daypo", q:"¿Qué comando gestiona servicios en Ubuntu (systemd) y cuál finaliza un proceso que no responde?", opts:["services.msc y taskkill","systemctl y kill (o kill -9 PID)","cron y stop","ps y rm"], ans:1, exp:"systemctl controla servicios en systemd, y kill -9 PID fuerza el cierre de un proceso bloqueado." },
+      { id:"t4_q14", topic:"t4", src:"PAC", q:"¿Qué herramienta de Windows gestiona los registros del sistema y en qué sección se ven accesos de usuario y seguridad?", opts:["BitLocker; sección Sistema","Visor de eventos; sección Seguridad","Editor del registro; sección Aplicación","Firewall; sección Configuración"], ans:1, exp:"El Visor de eventos centraliza los logs de Windows y la categoría Seguridad registra inicios de sesión y auditorías." },
+      { id:"t4_q15", topic:"t4", src:"PAC", q:"¿Dónde se almacenan los logs en Ubuntu y qué archivos guardan autenticación y mensajes del kernel?", opts:["/etc/log; syslog y bash.log","/var/log; auth.log (autenticación) y kern.log / dmesg (kernel)","/usr/log; login.log y boot.log","/opt/logs; users.log y cpu.log"], ans:1, exp:"Los logs de Ubuntu están en /var/log; auth.log registra autenticaciones y kern.log/dmesg mensajes del kernel." },
+      { id:"t4_q16", topic:"t4", src:"Daypo", q:"¿Qué comando permite ver un archivo de log en tiempo real en Ubuntu?", opts:["cat","tail -f","nano","grep"], ans:1, exp:"tail -f muestra las nuevas líneas que se van escribiendo en un archivo de log en vivo." },
+      { id:"t4_q17", topic:"t4", src:"IA", q:"¿Qué comando fuerza la rotación manual de logs con logrotate y qué utilidad los centraliza entre servidores?", opts:["sudo tail -f y dmesg","sudo logrotate -f /etc/logrotate.conf y rsyslog","sudo freshclam y vmstat","sudo systemctl restart y iostat"], ans:1, exp:"logrotate -f fuerza la rotación y rsyslog permite centralizar los logs de múltiples servidores." },
+      { id:"t4_q18", topic:"t4", src:"PAC", q:"¿Qué herramientas de Windows ofrecen métricas más detalladas que el Administrador de tareas y análisis histórico de rendimiento?", opts:["Firewall y BitLocker","Monitor de recursos (detalle por proceso) y Monitor de rendimiento (perfmon, histórico)","Visor de eventos y Panel de control","PowerShell y CMD"], ans:1, exp:"El Monitor de recursos desglosa el consumo por proceso y el Monitor de rendimiento (perfmon) recopila datos históricos." },
+      { id:"t4_q19", topic:"t4", src:"IA", q:"¿Qué comando de Ubuntu muestra procesos y recursos en tiempo real, y cuál muestra estadísticas de rendimiento de disco?", opts:["ps y netstat","top / htop (procesos en tiempo real) e iostat (rendimiento de disco)","free y df","cron y chmod"], ans:1, exp:"top/htop muestran procesos y CPU/RAM en vivo; iostat (paquete sysstat) monitoriza el rendimiento de discos e I/O." },
+      { id:"t4_q20", topic:"t4", src:"PAC", q:"¿Qué herramienta gráfica de Ubuntu muestra gráficos en tiempo real de CPU, memoria y red?", opts:["FirewallD","GNOME System Monitor (Monitor del sistema)","htop","BitLocker"], ans:1, exp:"GNOME System Monitor es la aplicación gráfica de Ubuntu equivalente al Administrador de tareas." },
+
+      // ==================== TEMA 5 (18 preguntas) ====================
+      { id:"t5_q1", topic:"t5", src:"PAC", q:"¿Qué describe correctamente al modelo TCP/IP?", opts:["Un estándar de cifrado exclusivo para bancos.","Un conjunto de protocolos dividido en capas funcionales que permite comunicar sistemas heterogéneos en red.","Un protocolo exclusivo de Microsoft Windows.","Un modelo teórico de 7 capas solo para hardware."], ans:1, exp:"TCP/IP es la suite de protocolos en 4 capas que permite la comunicación global entre dispositivos distintos." },
+      { id:"t5_q2", topic:"t5", src:"Daypo", q:"¿Qué protocolo de la capa de transporte garantiza entrega fiable y cuál prioriza velocidad sobre fiabilidad?", opts:["ARP y ICMP","TCP (fiable, orientado a conexión) y UDP (rápido, sin conexión)","HTTP y FTP","IP y Ethernet"], ans:1, exp:"TCP confirma y reenvía paquetes perdidos; UDP envía sin conexión previa para máxima velocidad (ej. streaming)." },
+      { id:"t5_q3", topic:"t5", src:"Daypo", q:"¿Qué capa TCP/IP incluye HTTP y FTP, y cuál se encarga del direccionamiento y encaminamiento de paquetes?", opts:["Transporte y Física","Aplicación (HTTP/FTP) e Internet (IP, encaminamiento)","Enlace de datos y Aplicación","Internet y Transporte"], ans:1, exp:"La capa de aplicación da servicios a las apps (HTTP, FTP) y la capa de internet gestiona el direccionamiento IP." },
+      { id:"t5_q4", topic:"t5", src:"Daypo", q:"¿Qué protocolo traduce direcciones IP a direcciones MAC en una red local y cuál se usa para mensajes de control como ping?", opts:["DNS y TCP","ARP (IP a MAC) e ICMP (control y ping)","DHCP y UDP","NAT y HTTP"], ans:1, exp:"ARP resuelve direcciones IP en direcciones MAC locales, e ICMP se usa para diagnóstico y mensajes de error (ping)." },
+      { id:"t5_q5", topic:"t5", src:"Daypo", q:"¿Qué elemento define qué parte de la IP corresponde a la red y cuál al host, y qué servicio asigna IPs dinámicas automáticamente?", opts:["DNS y Gateway","Máscara de subred y DHCP","NAT y ARP","Puerta de enlace y TCP"], ans:1, exp:"La máscara de subred separa red y host; DHCP asigna direcciones IP dinámicas automáticamente." },
+      { id:"t5_q6", topic:"t5", src:"PAC", q:"¿Qué comando de Windows muestra toda la configuración de red y cuál libera la IP actual?", opts:["ping y tracert","ipconfig /all e ipconfig /release","nslookup y route print","netsh y arp"], ans:1, exp:"ipconfig /all detalla IP, máscara, gateway y DNS; ipconfig /release libera la concesión DHCP actual." },
+      { id:"t5_q7", topic:"t5", src:"PAC", q:"¿Cuál es el uso principal del comando ping y cuál el de tracert (Windows) / traceroute (Linux)?", opts:["ping cifra datos y tracert asigna IPs.","ping verifica conectividad y tracert/traceroute muestra cada salto hasta el destino.","ping consulta DNS y traceroute abre puertos.","Ambos sirven solo para ver la tabla ARP."], ans:1, exp:"ping comprueba si un host responde; tracert/traceroute muestra los saltos intermedios para localizar cortes." },
+      { id:"t5_q8", topic:"t5", src:"Daypo", q:"¿Qué comandos consultan servidores DNS en Windows y Linux?", opts:["ping y ipconfig","nslookup (Windows y Linux) y dig (Linux)","tracert y route","ss y nload"], ans:1, exp:"nslookup funciona en ambos sistemas y dig es una herramienta muy usada en Linux para consultar DNS." },
+      { id:"t5_q9", topic:"t5", src:"PAC", q:"¿Qué herramienta gráfica gestiona redes en Ubuntu y qué comando muestra su estado desde terminal?", opts:["Netconfig y netstat -nm","NetworkManager y nmcli dev status","NetWizard y ip route","UbuntuConnect y ping"], ans:1, exp:"NetworkManager es el gestor de red en Ubuntu y nmcli dev status muestra el estado de las interfaces." },
+      { id:"t5_q10", topic:"t5", src:"PAC", q:"¿Dónde se ubican los archivos YAML de Netplan en Ubuntu y qué comando aplica los cambios?", opts:["/etc/network/ y sudo netplan reload","/etc/netplan/ (ej. 01-netcfg.yaml) y sudo netplan apply","/etc/config/net/ y sudo netplan start","/etc/routes.conf y sudo ip apply"], ans:1, exp:"Netplan guarda su configuración en /etc/netplan/ y se aplica con sudo netplan apply." },
+      { id:"t5_q11", topic:"t5", src:"IA", q:"¿Qué herramientas en Ubuntu monitorizan ancho de banda en tiempo real, sockets activos y captura profunda de paquetes?", opts:["nano, wget y cron","nload (ancho de banda), ss -tuln (sockets) y Wireshark (paquetes)","vmstat, iostat y top","ping, dig y route"], ans:1, exp:"nload muestra el ancho de banda en vivo, ss -tuln lista sockets/puertos activos y Wireshark analiza paquetes." },
+      { id:"t5_q12", topic:"t5", src:"PAC", q:"¿En qué sección del Visor de eventos de Windows se revisan los errores de conectividad de red?", opts:["Sistema","Seguridad","Aplicación","Configuración"], ans:0, exp:"Los errores del sistema operativo y de conectividad de red se registran en Registros de Windows > Sistema." },
+      { id:"t5_q13", topic:"t5", src:"IA", q:"¿Qué comando muestra la tabla de enrutamiento en Windows y qué parámetro hace persistente una ruta añadida?", opts:["ip route y -s","route print y el parámetro -p (route -p add)","show routes y -f","netstat y -r"], ans:1, exp:"route print muestra la tabla de rutas y añadir -p hace que la ruta sobreviva a los reinicios." },
+      { id:"t5_q14", topic:"t5", src:"PAC", q:"¿Qué comando añade una ruta estática temporal en Ubuntu?", opts:["sudo route add","sudo netplan add route","sudo ip route add","sudo nmcli route set"], ans:2, exp:"sudo ip route add [destino] via [puerta] dev [interfaz] añade una ruta temporal en Ubuntu." },
+      { id:"t5_q15", topic:"t5", src:"PAC", q:"Para agregar una conexión VPN gráficamente en Windows, ¿a qué ruta se accede?", opts:["Panel de control > Firewall","Configuración > Dispositivos > Red","Configuración > Sistema > Pantalla","Configuración > Red e Internet > VPN"], ans:3, exp:"Las conexiones VPN en Windows se configuran en Configuración > Red e Internet > VPN." },
+      { id:"t5_q16", topic:"t5", src:"Daypo", q:"¿Qué herramientas populares se usan en Ubuntu por línea de comandos para conexiones VPN en redes WAN?", opts:["Add-VpnConnection y mstsc","OpenVPN y WireGuard (wg-quick)","Samba y Apache","UFW y iptables"], ans:1, exp:"OpenVPN (con archivos .ovpn) y WireGuard (wg-quick up) son las soluciones VPN más populares en Ubuntu." },
+      { id:"t5_q17", topic:"t5", src:"IA", q:"En Ubuntu, ¿qué directivas de /etc/ssh/sshd_config deshabilitan el acceso root y el login por contraseña?", opts:["RootLogin false y AuthPassword off","DisableRoot yes y PubkeyOnly yes","PermitRootLogin no y PasswordAuthentication no","AllowRoot no y ChallengeResponse no"], ans:2, exp:"PermitRootLogin no impide entrar como root y PasswordAuthentication no obliga a usar claves públicas." },
+      { id:"t5_q18", topic:"t5", src:"IA", q:"En Windows, ¿qué valor del Registro habilita TLS 1.2 en SCHANNEL\\Protocols\\TLS 1.2\\Server?", opts:["DWORD Active = 1","DWORD TLS12 = 1","DWORD Enabled = 1","DWORD DisabledByDefault = 0"], ans:2, exp:"Para habilitar TLS 1.2 en el servidor mediante el Editor del Registro se configura DWORD Enabled = 1." },
+
+      // ==================== TEMA 6 (14 preguntas) ====================
+      { id:"t6_q1", topic:"t6", src:"PAC", q:"¿Qué significa la estructura cliente-servidor?", opts:["Equipos clientes conectados a un equipo servidor que les proporciona servicios.","Equipos servidores conectados a un cliente que les da servicios.","Equipos clientes que dan servicios a un servidor.","Ninguna de las anteriores."], ans:0, exp:"En la arquitectura cliente-servidor, el servidor centraliza y ofrece servicios a los equipos clientes." },
+      { id:"t6_q2", topic:"t6", src:"Daypo", q:"¿Qué protocolo usa Windows para escritorio remoto y con qué comando se abre el cliente?", opts:["SSH y ssh","VNC y vncserver","RDP y mstsc","FTP y FileZilla"], ans:2, exp:"Windows utiliza RDP (Remote Desktop Protocol) y su cliente se abre ejecutando mstsc." },
+      { id:"t6_q3", topic:"t6", src:"PAC", q:"¿Qué herramienta de Ubuntu comparte carpetas con sistemas Windows y qué archivo se edita para configurarla?", opts:["Apache y /var/www/html","Samba y /etc/samba/smb.conf","OpenSSH y /etc/ssh/sshd_config","Netplan y /etc/netplan/01-netcfg.yaml"], ans:1, exp:"Samba permite compartir carpetas entre Linux y Windows editando /etc/samba/smb.conf." },
+      { id:"t6_q4", topic:"t6", src:"PAC", q:"¿Qué comando añade un usuario al sistema de autenticación de Samba en Ubuntu?", opts:["sudo smbpasswd -a usuario","sudo samba-adduser usuario","sudo useradd -S usuario","sudo addgroup samba usuario"], ans:0, exp:"sudo smbpasswd -a usuario registra y asigna contraseña a un usuario en Samba." },
+      { id:"t6_q5", topic:"t6", src:"Daypo", q:"¿Qué servicio de Ubuntu proporciona acceso remoto seguro por terminal y cuál permite escritorio remoto gráfico?", opts:["Samba y Apache","OpenSSH (ssh) y servidor VNC (tightvncserver)","FTP y RDP","UFW y AppArmor"], ans:1, exp:"OpenSSH ofrece terminal remota cifrada y VNC (ej. tightvncserver) permite acceso gráfico remoto." },
+      { id:"t6_q6", topic:"t6", src:"PAC", q:"¿Qué sistema de control de acceso obligatorio en Ubuntu restringe las capacidades de las aplicaciones y cómo se comprueba su estado?", opts:["SELinux y sudo selinux-status","AppArmor y sudo aa-status","BitLocker y sudo bl-status","UFW y sudo ufw status"], ans:1, exp:"AppArmor confina las aplicaciones según perfiles de seguridad y su estado se consulta con sudo aa-status." },
+      { id:"t6_q7", topic:"t6", src:"IA", q:"¿Cuál es el directorio raíz predeterminado de un servidor web IIS en Windows?", opts:["C:\\Windows\\System32\\inetserv","C:\\inetpub\\wwwroot","/var/www/html","C:\\Program Files\\IIS\\htdocs"], ans:1, exp:"Por defecto, los archivos de un sitio web en IIS se colocan en C:\\inetpub\\wwwroot." },
+      { id:"t6_q8", topic:"t6", src:"Daypo", q:"¿Qué comando instala el servidor web Apache en Ubuntu y dónde van los archivos web?", opts:["sudo install apache2 y /etc/apache","sudo apt install apache2 y /var/www/html","sudo apache start y /home/web","sudo get apache y C:\\inetpub\\wwwroot"], ans:1, exp:"Apache se instala con sudo apt install apache2 y sirve las páginas desde /var/www/html." },
+      { id:"t6_q9", topic:"t6", src:"Daypo", q:"¿Qué comando de Windows configura permisos de carpeta desde la línea de comandos?", opts:["chmod","chown","icacls","netsh"], ans:2, exp:"icacls permite conceder o modificar permisos NTFS desde la consola en Windows (ej. /grant Usuario:(F))." },
+      { id:"t6_q10", topic:"t6", src:"Daypo", q:"¿Qué comando de PowerShell permite crear reglas avanzadas de firewall en Windows?", opts:["route","New-NetFirewallRule","firewallcmd","ufw allow"], ans:1, exp:"New-NetFirewallRule crea reglas de entrada o salida para puertos y programas en Windows." },
+      { id:"t6_q11", topic:"t6", src:"IA", q:"¿Qué herramienta simplifica iptables en Ubuntu, cómo se activa y cómo se listan las reglas numeradas?", opts:["FirewallD, firewall start y firewall list","UFW, sudo ufw enable y sudo ufw status numbered","AppArmor, sudo aa-enable y sudo aa-list","Netfilter, sudo nf on y sudo nf show"], ans:1, exp:"UFW simplifica iptables; se activa con sudo ufw enable y sudo ufw status numbered muestra los números de regla." },
+      { id:"t6_q12", topic:"t6", src:"PAC", q:"¿Qué herramienta usa Windows para la gestión centralizada de usuarios y políticas en red y desde dónde se instala?", opts:["BitLocker desde Panel de control","Active Directory desde 'Agregar roles y características'","Samba desde PowerShell","Windows Defender desde Configuración"], ans:1, exp:"Active Directory (AD DS) se instala desde 'Agregar roles y características' en el Administrador del servidor." },
+      { id:"t6_q13", topic:"t6", src:"PAC", q:"¿Qué herramienta permite unir Ubuntu a un dominio existente de Active Directory y cuál permite que Ubuntu actúe como controlador de dominio?", opts:["ldaptools y Apache","realmd (para unirse) y Samba (controlador de dominio)","domainctl y OpenVPN","Kerberos y UFW"], ans:1, exp:"realmd une equipos Ubuntu a dominios existentes, mientras que Samba puede actuar como controlador de dominio." },
+      { id:"t6_q14", topic:"t6", src:"IA", q:"¿Qué comando en Ubuntu lista los usuarios de un dominio integrado mediante Samba/Winbind?", opts:["realm list","ldapsearch -u","wbinfo -u","adcli users"], ans:2, exp:"wbinfo -u lista los usuarios del dominio y wbinfo -g lista los grupos." },
+
+      // ==================== TEMA 7 (15 preguntas) ====================
+      { id:"t7_q1", topic:"t7", src:"PAC", q:"¿Qué describe mejor al software y cuál es su función principal?", opts:["Es tangible y reemplaza al hardware.","Conjunto intangible de instrucciones y datos que ejecutan tareas y dan funcionalidad al hardware.","Solo sirve para acelerar la red.","No debe actualizarse nunca."], ans:1, exp:"El software es intangible y proporciona las instrucciones necesarias para que el hardware realice tareas." },
+      { id:"t7_q2", topic:"t7", src:"PAC", q:"¿Qué tipo de software incluye sistemas operativos y controladores, y cuál permite crear otros programas?", opts:["Aplicación y Productividad","Software de sistema y Software de desarrollo","Firmware y Middleware","Utilidades y Ofimática"], ans:1, exp:"El software de sistema controla el hardware (SO y drivers) y el software de desarrollo sirve para programar." },
+      { id:"t7_q3", topic:"t7", src:"PAC", q:"¿Cuál de los siguientes programas es un procesador de textos y cuál crea presentaciones?", opts:["Trello y Microsoft Access","Google Docs (texto) y Google Slides (presentaciones)","Excel y FileMaker","WinRAR y Slack"], ans:1, exp:"Google Docs es un procesador de textos y Google Slides permite crear presentaciones de diapositivas." },
+      { id:"t7_q4", topic:"t7", src:"Daypo", q:"¿Cuál es una característica clave de las hojas de cálculo y qué aplicación se usa principalmente para bases de datos?", opts:["Edición de audio y PowerPoint","Funciones matemáticas/estadísticas y tablas dinámicas; Microsoft Access para bases de datos","Compilación de código y Writer","Efectos visuales y Excel"], ans:1, exp:"Las hojas de cálculo destacan por cálculos y tablas dinámicas; Microsoft Access gestiona bases de datos." },
+      { id:"t7_q5", topic:"t7", src:"PAC", q:"¿Cuál de las siguientes herramientas es un sistema de gestión de proyectos?", opts:["KeePass","Asana","Dropbox","Zoom"], ans:1, exp:"Asana, Trello y Microsoft Project son sistemas de gestión de proyectos y tareas." },
+      { id:"t7_q6", topic:"t7", src:"PAC", q:"¿Qué ventaja clave aporta el trabajo colaborativo en línea y el almacenamiento en la nube?", opts:["Exige trabajo presencial obligatorio.","Colaboración en tiempo real, control de versiones y acceso multiusuario con permisos configurables.","Impide compartir archivos fuera de la oficina.","Solo funciona si todos usan el mismo sistema operativo."], ans:1, exp:"La nube permite editar en tiempo real desde cualquier lugar con historial de versiones y permisos." },
+      { id:"t7_q7", topic:"t7", src:"PAC", q:"¿Cuál de estas opciones es un antivirus clásico y cuál es la función de un firewall?", opts:["Trello; editar documentos","Norton; controlar el tráfico de red según reglas de seguridad","FileZilla; desfragmentar discos","Recuva; crear particiones"], ans:1, exp:"Norton es un antivirus y el firewall filtra y controla el tráfico de red entrante y saliente." },
+      { id:"t7_q8", topic:"t7", src:"PAC", q:"¿Cuál es una característica clave de los administradores de contraseñas como KeePass o 1Password?", opts:["Comparten contraseñas sin cifrar.","Almacenamiento cifrado de credenciales y generación de contraseñas fuertes y únicas.","Solo funcionan en Windows.","No requieren autenticación."], ans:1, exp:"Almacenan credenciales cifradas y ayudan a generar contraseñas seguras y únicas para cada servicio." },
+      { id:"t7_q9", topic:"t7", src:"PAC", q:"¿Qué característica distingue al protocolo SFTP de FTP?", opts:["SFTP no requiere autenticación.","SFTP opera sobre SSH e incluye cifrado de datos en tránsito.","FTP usa HTTPS por defecto.","SFTP no permite renombrar archivos."], ans:1, exp:"SFTP es una extensión de SSH que cifra la transferencia de archivos y admite claves SSH." },
+      { id:"t7_q10", topic:"t7", src:"IA", q:"¿Qué mecanismo de seguridad garantiza la integridad de los datos durante la transferencia de ficheros?", opts:["Túneles VPN con PAP","Compresión ZIP sin clave","Algoritmos de hash y sumas de verificación","Autocompletado de credenciales"], ans:2, exp:"Los algoritmos de hash y sumas de verificación confirman que el archivo recibido es idéntico al enviado." },
+      { id:"t7_q11", topic:"t7", src:"IA", q:"¿Qué herramienta permite transferir archivos directamente entre dispositivos por Wi-Fi Direct sin Internet?", opts:["WinSCP","FileZilla","SHAREit","OwnCloud"], ans:2, exp:"SHAREit (junto a AirDrop o Zapya) transfiere archivos directamente entre dispositivos sin requerir Internet." },
+      { id:"t7_q12", topic:"t7", src:"PAC", q:"¿Cuál de las siguientes aplicaciones recupera archivos eliminados y qué modos de escaneo ofrecen estas herramientas?", opts:["CCleaner; barrido de red","Recuva; modos de escaneo rápido y profundo","BitLocker; análisis de puertos","TeamViewer; comprobación DNS"], ans:1, exp:"Recuva recupera archivos borrados y las apps de recuperación ofrecen escaneo rápido (recientes) y profundo." },
+      { id:"t7_q13", topic:"t7", src:"Daypo", q:"¿Qué sistema de archivos NO aparece mencionado como compatible en recuperación de datos en el temario?", opts:["NTFS","EXT4","FAT32","ZFS"], ans:3, exp:"El temario menciona NTFS, FAT32, exFAT, HFS+ y EXT3/EXT4, pero no ZFS." },
+      { id:"t7_q14", topic:"t7", src:"IA", q:"¿Qué función avanzada ofrecen herramientas profesionales como R-Studio y qué protección incluye Disk Drill?", opts:["Desfragmentación automática y chat integrado","Recuperación en configuraciones RAID; Disk Drill incluye Recovery Vault","Sincronización en la nube y antivirus","Limpieza del registro y cortafuegos"], ans:1, exp:"R-Studio y Stellar Data Recovery soportan recuperación en RAID; Disk Drill incorpora Recovery Vault." },
+      { id:"t7_q15", topic:"t7", src:"IA", q:"¿Cuál es la finalidad de aplicaciones como CCleaner y Defraggler, y qué técnica optimiza los SSD?", opts:["Crear VLANs y formatear discos","Optimizar rendimiento (limpiar temporales con CCleaner, desfragmentar HDD con Defraggler) y optimizar SSD mediante TRIM","Implementar DNS y cifrar archivos","Reemplazar hardware y gestionar usuarios"], ans:1, exp:"Las apps de mantenimiento optimizan el rendimiento; en SSD no se desfragmenta de forma clásica sino que se usa TRIM." },
+
+      // ==================== TEMA 8 (5 preguntas) ====================
+      { id:"t8_q1", topic:"t8", src:"IA", q:"¿Qué certificación IT del temario se centra específicamente en fundamentos de hardware y software?", opts:["CompTIA Network+","CompTIA A+","CISSP","CEH"], ans:1, exp:"CompTIA A+ cubre los fundamentos de hardware y software, mientras que Network+ se centra en redes." },
+      { id:"t8_q2", topic:"t8", src:"IA", q:"¿Qué herramientas se citan para la automatización avanzada de sistemas tras el módulo?", opts:["Samba, Apache y Nginx","UFW, BitLocker y LUKS","Ansible, Puppet y Chef","OpenLDAP, Kerberos y RADIUS"], ans:2, exp:"Ansible, Puppet y Chef son las herramientas recomendadas para automatización avanzada de servidores." },
+      { id:"t8_q3", topic:"t8", src:"IA", q:"En el taller práctico de Autopsy, ¿qué espacio mínimo en disco se requiere para instalarlo en Windows?", opts:["250 MB","500 MB","2 GB","20 GB"], ans:1, exp:"El taller especifica Windows 10 o superior, permisos de administrador y al menos 500 MB de espacio libre." },
+      { id:"t8_q4", topic:"t8", src:"IA", q:"¿Qué herramientas complementarias se mencionan en el taller de Autopsy para crear una imagen forense de una carpeta o unidad?", opts:["Rufus y Etcher","Cron y At","FTK Imager y dd","Wireshark y Nmap"], ans:2, exp:"FTK Imager o dd permiten crear un archivo de imagen forense para analizarlo sin tocar los archivos originales." },
+      { id:"t8_q5", topic:"t8", src:"IA", q:"¿Qué formatos de exportación se mencionan en el taller de Autopsy para generar reportes de hallazgos forenses?", opts:["PDF y DOCX","JSON y XML","HTML y TXT","CSV y XLSX"], ans:2, exp:"En el Paso 5 del taller de Autopsy se generan informes en formatos como HTML y TXT." }
+    ];
+
+    /* =========================================================================
+       3. ESTADO Y PERSISTENCIA EN LOCALSTORAGE
+       ========================================================================= */
+    const STORAGE_KEY = "si_sem1_study_state_v1";
+
+    let state = {
+      mode: "guided",       // 'guided' | 'quiz'
+      currentTopic: "t1",   // 't1' .. 't8'
+      quizScope: "all",     // 'all' | 't1' .. 't8'
+      quizFilter: "all",    // 'all' | 'unanswered' | 'wrong'
+      quizIndex: 0,
+      answers: {}           // { questionId: selectedIndex }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign({}, state, parsed);
+          if (!state.answers || typeof state.answers !== "object") state.answers = {};
+        }
+      } catch (e) {
+        // Entorno sin localStorage disponible
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       4. UTILIDADES DE DATOS Y CÁLCULO DE PROGRESO
+       ========================================================================= */
+    const qById = {};
+    QUESTIONS.forEach(q => { qById[q.id] = q; });
+
+    function getTopicQuestions(topicId) {
+      return QUESTIONS.filter(q => q.topic === topicId);
+    }
+
+    function getFilteredQuizList() {
+      let list = state.quizScope === "all"
+        ? QUESTIONS
+        : QUESTIONS.filter(q => q.topic === state.quizScope);
+
+      if (state.quizFilter === "unanswered") {
+        list = list.filter(q => state.answers[q.id] === undefined);
+      } else if (state.quizFilter === "wrong") {
+        list = list.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans);
+      }
+      return list;
+    }
+
+    function updateGlobalStats() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      QUESTIONS.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.ans) correct++;
+        }
+      });
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      const acc = answered ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById("globalAnsweredText").textContent = `${answered} / ${total} respondidas`;
+      document.getElementById("globalAccuracyText").textContent = `${acc}% aciertos`;
+      document.getElementById("globalProgressFill").style.width = `${pct}%`;
+    }
+
+    /* =========================================================================
+       5. RENDERIZADO DE SIDEBAR Y CABECERA
+       ========================================================================= */
+    function renderSidebar() {
+      const nav = document.getElementById("topicNav");
+      nav.innerHTML = TOPICS.map(t => {
+        const qs = getTopicQuestions(t.id);
+        const answered = qs.filter(q => state.answers[q.id] !== undefined).length;
+        const pct = qs.length ? Math.round((answered / qs.length) * 100) : 0;
+        const isActive = state.currentTopic === t.id ? "active" : "";
+        return `
+          <button class="topic-btn ${isActive}" onclick="selectTopic('${t.id}')">
+            <div class="topic-btn-top">
+              <span class="topic-num">${t.shortNum}</span>
+              <span class="topic-count">${answered}/${qs.length}</span>
+            </div>
+            <span class="topic-name">${t.title}</span>
+            <div class="mini-track"><div class="mini-fill" style="width:${pct}%"></div></div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateModeUI() {
+      const btnG = document.getElementById("btnModeGuided");
+      const btnQ = document.getElementById("btnModeQuiz");
+      const layout = document.getElementById("appLayout");
+      const sidebar = document.getElementById("sidebarEl");
+
+      if (state.mode === "guided") {
+        btnG.classList.add("active");
+        btnQ.classList.remove("active");
+        layout.classList.remove("quiz-full-mode");
+        sidebar.style.display = "";
+      } else {
+        btnQ.classList.add("active");
+        btnG.classList.remove("active");
+        layout.classList.add("quiz-full-mode");
+        sidebar.style.display = "none";
+      }
+    }
+
+    /* =========================================================================
+       6. RENDERIZADO DEL MODO GUIADO (TEXTO -> MINI-QUIZ -> TEXTO -> MINI-QUIZ)
+       ========================================================================= */
+    function renderGuidedMode() {
+      const topicIdx = TOPICS.findIndex(t => t.id === state.currentTopic);
+      const topic = TOPICS[topicIdx] || TOPICS[0];
+      const main = document.getElementById("mainContent");
+
+      const sectionsHtml = topic.sections.map((sec, sIdx) => {
+        const extraSvgHtml = (sec.extraSvgs || []).map(key => `
+          <div class="diagram-box">${SVGS[key]}</div>
+        `).join("");
+
+        const mainSvgHtml = sec.svg ? `
+          <div class="diagram-box">
+            ${SVGS[sec.svg]}
+            ${sec.caption ? `<div class="diagram-caption">${sec.caption}</div>` : ""}
+          </div>
+        ` : "";
+
+        const miniQuizItems = sec.qIds.map((qid, i) => {
+          const q = qById[qid];
+          if (!q) return "";
+          const chosen = state.answers[q.id];
+          const answered = chosen !== undefined;
+          const letters = ["A", "B", "C", "D"];
+
+          const optsHtml = q.opts.map((opt, oIdx) => {
+            let cls = "";
+            if (answered) {
+              if (oIdx === q.ans) cls = "correct";
+              else if (oIdx === chosen) cls = "wrong";
+            }
+            return `
+              <button class="option-btn ${cls}" ${answered ? "disabled" : ""} onclick="answerQuestion('${q.id}', ${oIdx})">
+                <span class="option-letter">${letters[oIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("");
+
+          const fbHtml = answered ? `
+            <div class="feedback-box ${chosen === q.ans ? "correct" : "wrong"}">
+              <strong>${chosen === q.ans ? "✔ ¡Correcto!" : "✖ Incorrecto."}</strong> ${q.exp}
+            </div>
+          ` : "";
+
+          return `
+            <div class="mq-item">
+              <div class="mq-question">
+                <span>${i + 1}. ${q.q}</span>
+                <span class="badge-source">${q.src}</span>
+              </div>
+              <div class="options-grid">${optsHtml}</div>
+              ${fbHtml}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="lesson-card">
+            <h3>${sec.title}</h3>
+            ${sec.body}
+            <div class="analogy-box">
+              <div class="analogy-title">💡 Ejemplo práctico / Analogía del día a día</div>
+              <p>${sec.analogy}</p>
+            </div>
+            ${mainSvgHtml}
+            ${extraSvgHtml}
+            <div class="mini-quiz-section">
+              <div class="mini-quiz-header">
+                <h4>📝 Mini-Quiz de comprobación (${sec.qIds.length} preguntas)</h4>
+                <button class="btn" onclick="resetSection('${topic.id}', ${sIdx})">↺ Reintentar bloque</button>
+              </div>
+              ${miniQuizItems}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const prevTopic = topicIdx > 0 ? TOPICS[topicIdx - 1] : null;
+      const nextTopic = topicIdx < TOPICS.length - 1 ? TOPICS[topicIdx + 1] : null;
+
+      main.innerHTML = `
+        <section class="topic-banner">
+          <span class="topic-banner-tag">${topic.shortNum}</span>
+          <h2>${topic.title}</h2>
+          <p>${topic.subtitle}</p>
+        </section>
+        ${sectionsHtml}
+        <div class="topic-footer-nav">
+          ${prevTopic
+            ? `<button class="btn" onclick="selectTopic('${prevTopic.id}', true)">← ${prevTopic.shortNum}</button>`
+            : `<span></span>`}
+          <button class="btn btn-primary" onclick="goToQuizForTopic('${topic.id}')">🎯 Practicar este tema en Modo Quiz</button>
+          ${nextTopic
+            ? `<button class="btn" onclick="selectTopic('${nextTopic.id}', true)">${nextTopic.shortNum} →</button>`
+            : `<span></span>`}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       7. RENDERIZADO DEL MODO QUIZ (CENTRADO, FIJO Y SIN SALTOS)
+       ========================================================================= */
+    function renderQuizMode() {
+      const main = document.getElementById("mainContent");
+      const list = getFilteredQuizList();
+
+      if (state.quizIndex >= list.length) state.quizIndex = Math.max(0, list.length - 1);
+      if (state.quizIndex < 0) state.quizIndex = 0;
+
+      const scopeOptions = [
+        `<option value="all" ${state.quizScope === "all" ? "selected" : ""}>Todos los temas (${QUESTIONS.length} preguntas)</option>`,
+        ...TOPICS.map(t => {
+          const count = getTopicQuestions(t.id).length;
+          return `<option value="${t.id}" ${state.quizScope === t.id ? "selected" : ""}>${t.shortNum}: ${t.title} (${count})</option>`;
+        })
+      ].join("");
+
+      let stageHtml = "";
+      if (list.length === 0) {
+        stageHtml = `
+          <div class="quiz-stage-card">
+            <div class="empty-quiz-state">
+              <h3>🎉 No hay preguntas en este filtro</h3>
+              <p style="margin-top:8px;">Prueba a seleccionar el filtro <strong>"Todas"</strong> o cambia de tema para seguir practicando.</p>
+              <button class="btn btn-primary" style="margin-top:16px;" onclick="setQuizFilter('all')">Ver todas las preguntas</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const q = list[state.quizIndex];
+        const topicObj = TOPICS.find(t => t.id === q.topic);
+        const chosen = state.answers[q.id];
+        const answered = chosen !== undefined;
+        const letters = ["A", "B", "C", "D"];
+        const pct = Math.round(((state.quizIndex + 1) / list.length) * 100);
+
+        const optsHtml = q.opts.map((opt, oIdx) => {
+          let cls = "";
+          if (answered) {
+            if (oIdx === q.ans) cls = "correct";
+            else if (oIdx === chosen) cls = "wrong";
+          }
+          return `
+            <button class="option-btn ${cls}" ${answered ? "disabled" : ""} onclick="answerQuestion('${q.id}', ${oIdx})">
+              <span class="option-letter">${letters[oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join("");
+
+        const svgHtml = q.svg && SVGS[q.svg] ? `<div class="quiz-inline-svg">${SVGS[q.svg]}</div>` : "";
+
+        const feedbackHtml = answered
+          ? `<div class="feedback-box ${chosen === q.ans ? "correct" : "wrong"}"><strong>${chosen === q.ans ? "✔ ¡Correcto!" : "✖ Incorrecto."}</strong> ${q.exp}</div>`
+          : `<div class="quiz-feedback-placeholder">Selecciona una opción para ver la explicación inmediata.</div>`;
+
+        stageHtml = `
+          <div class="quiz-stage-card">
+            <div>
+              <div class="quiz-meta-row">
+                <span class="quiz-counter">Pregunta ${state.quizIndex + 1} de ${list.length}</span>
+                <div class="quiz-badges">
+                  <span class="quiz-topic-badge">${topicObj ? topicObj.shortNum : ""}</span>
+                  <span class="badge-source">${q.src}</span>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="quiz-question-title">${q.q}</div>
+              ${svgHtml}
+              <div class="options-grid">${optsHtml}</div>
+            </div>
+
+            <div>
+              <div class="quiz-feedback-slot">${feedbackHtml}</div>
+              <div class="quiz-nav-footer">
+                <button class="btn" onclick="stepQuiz(-1)" ${state.quizIndex === 0 ? "disabled" : ""}>← Anterior</button>
+                <span class="kbd-hint">Usa las teclas ← y → para navegar</span>
+                <button class="btn btn-primary" onclick="stepQuiz(1)" ${state.quizIndex >= list.length - 1 ? "disabled" : ""}>Siguiente →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-jump-card">
+            <div class="quiz-jump-title">
+              <span>Salto rápido entre preguntas</span>
+              <span>🟢 Acierto · 🔴 Fallo · ⚪ Pendiente</span>
+            </div>
+            <div class="jump-grid">
+              ${list.map((item, idx) => {
+                const a = state.answers[item.id];
+                let stCls = "";
+                if (a !== undefined) stCls = (a === item.ans) ? "answered-correct" : "answered-wrong";
+                const curCls = idx === state.quizIndex ? "current" : "";
+                return `<button class="jump-btn ${stCls} ${curCls}" onclick="jumpQuiz(${idx})">${idx + 1}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      main.innerHTML = `
+        <div class="quiz-workspace">
+          <div class="quiz-controls-bar">
+            <div class="quiz-select-group">
+              <select class="quiz-select" aria-label="Elegir tema del quiz" onchange="setQuizScope(this.value)">
+                ${scopeOptions}
+              </select>
+            </div>
+            <div class="filter-pills">
+              <button class="filter-pill ${state.quizFilter === "all" ? "active" : ""}" onclick="setQuizFilter('all')">Todas</button>
+              <button class="filter-pill ${state.quizFilter === "unanswered" ? "active" : ""}" onclick="setQuizFilter('unanswered')">Sin responder</button>
+              <button class="filter-pill ${state.quizFilter === "wrong" ? "active" : ""}" onclick="setQuizFilter('wrong')">Solo falladas</button>
+            </div>
+          </div>
+          ${stageHtml}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       8. ACCIONES INTERACTIVAS Y MODAL DE REINICIO
+       ========================================================================= */
+    function renderAll() {
+      updateModeUI();
+      updateGlobalStats();
+      renderSidebar();
+      if (state.mode === "guided") renderGuidedMode();
+      else renderQuizMode();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectTopic(topicId, scrollTop = false) {
+      state.currentTopic = topicId;
+      saveState();
+      renderAll();
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToQuizForTopic(topicId) {
+      state.quizScope = topicId;
+      state.quizFilter = "all";
+      state.quizIndex = 0;
+      state.mode = "quiz";
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setQuizScope(scope) {
+      state.quizScope = scope;
+      state.quizIndex = 0;
+      saveState();
+      renderQuizMode();
+    }
+
+    function setQuizFilter(filter) {
+      state.quizFilter = filter;
+      state.quizIndex = 0;
+      saveState();
+      renderQuizMode();
+    }
+
+    function stepQuiz(delta) {
+      const list = getFilteredQuizList();
+      const next = state.quizIndex + delta;
+      if (next >= 0 && next < list.length) {
+        state.quizIndex = next;
+        saveState();
+        renderQuizMode();
+      }
+    }
+
+    function jumpQuiz(idx) {
+      state.quizIndex = idx;
+      saveState();
+      renderQuizMode();
+    }
+
+    function answerQuestion(qId, optIdx) {
+      if (state.answers[qId] !== undefined) return;
+      state.answers[qId] = optIdx;
+      saveState();
+      renderAll();
+    }
+
+    function resetSection(topicId, sectionIdx) {
+      const topic = TOPICS.find(t => t.id === topicId);
+      if (!topic || !topic.sections[sectionIdx]) return;
+      topic.sections[sectionIdx].qIds.forEach(id => {
+        delete state.answers[id];
+      });
+      saveState();
+      renderAll();
+    }
+
+    let pendingResetType = null;
+
+    function openResetModal(type) {
+      pendingResetType = type;
+      const modal = document.getElementById("resetModal");
+      const title = document.getElementById("modalTitle");
+      const desc = document.getElementById("modalDesc");
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+
+      if (type === "topic") {
+        const activeId = state.mode === "quiz" && state.quizScope !== "all" ? state.quizScope : state.currentTopic;
+        const topic = TOPICS.find(t => t.id === activeId);
+        title.textContent = `Reiniciar ${topic ? topic.shortNum : "este tema"}`;
+        desc.textContent = "Se borrarán únicamente las respuestas guardadas de este tema. El resto de tu progreso se mantendrá intacto.";
+      } else {
+        title.textContent = "Reiniciar todo el progreso";
+        desc.textContent = "Se borrarán todas tus respuestas guardadas de los 8 temas en este navegador. ¿Deseas continuar?";
+      }
+
+      confirmBtn.onclick = executeReset;
+      modal.classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.remove("open");
+      pendingResetType = null;
+    }
+
+    function executeReset() {
+      if (pendingResetType === "all") {
+        state.answers = {};
+        state.quizIndex = 0;
+      } else if (pendingResetType === "topic") {
+        const activeId = state.mode === "quiz" && state.quizScope !== "all" ? state.quizScope : state.currentTopic;
+        getTopicQuestions(activeId).forEach(q => {
+          delete state.answers[q.id];
+        });
+        state.quizIndex = 0;
+      }
+      saveState();
+      closeResetModal();
+      renderAll();
+    }
+
+    /* Soporte de teclado en Modo Quiz */
+    document.addEventListener("keydown", (e) => {
+      if (state.mode !== "quiz") return;
+      if (document.getElementById("resetModal").classList.contains("open")) {
+        if (e.key === "Escape") closeResetModal();
+        return;
+      }
+      if (e.key === "ArrowRight") stepQuiz(1);
+      else if (e.key === "ArrowLeft") stepQuiz(-1);
+    });
+
+    /* Inicialización */
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
